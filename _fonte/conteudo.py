@@ -22,10 +22,10 @@ CLINICA = {
     "rt_nome": None,
     "rt_cargo": None,            # Ex.: "Psicóloga"
     "rt_registro": None,         # Ex.: "CRP-13/00000"
-    "horario_curto": None,       # Ex.: "Seg a sex, 8h às 19h"
+    "horario_curto": "Seg a sex, 8h às 19h",
     # Horários para o Google (schema.org). Ex.:
     # [{"dias": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "abre": "08:00", "fecha": "19:00"}]
-    "horarios": None,
+    "horarios": [{"dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "08:00", "fecha": "19:00"}],
     "url_base": "https://ekoversobr.github.io/guadalupe/",
     "gtm": None,                 # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
     "logo": "logo-guadalupe.png",  # logo completo (LPs e compartilhamento)
