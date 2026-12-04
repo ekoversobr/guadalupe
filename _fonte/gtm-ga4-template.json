@@ -1,0 +1,118 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-11-17 17:00:00",
+  "containerVersion": {
+    "path": "accounts/0/containers/0/versions/0",
+    "accountId": "0",
+    "containerId": "0",
+    "containerVersionId": "0",
+    "container": {
+      "path": "accounts/0/containers/0",
+      "accountId": "0",
+      "containerId": "0",
+      "name": "Clinica Guadalupe",
+      "publicId": "GTM-PREENCHER",
+      "usageContext": ["WEB"]
+    },
+    "tag": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "901",
+        "name": "GA4 - Tag do Google",
+        "type": "googtag",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "tagId", "value": "{{CONST - GA4 ID}}" }
+        ],
+        "firingTriggerId": ["2147479573"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "notes": "Template Eko Verso: Tag do Google do GA4. Dispara na inicializacao de todas as paginas."
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "902",
+        "name": "GA4 - Evento - generate_lead (WhatsApp)",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "BOOLEAN", "key": "sendEcommerceData", "value": "false" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "generate_lead" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 ID}}" },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              { "type": "MAP", "map": [
+                { "type": "TEMPLATE", "key": "parameter", "value": "lead_method" },
+                { "type": "TEMPLATE", "key": "parameterValue", "value": "whatsapp" } ] },
+              { "type": "MAP", "map": [
+                { "type": "TEMPLATE", "key": "parameter", "value": "servico" },
+                { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - servico}}" } ] },
+              { "type": "MAP", "map": [
+                { "type": "TEMPLATE", "key": "parameter", "value": "origem_anuncio" },
+                { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - origem_anuncio}}" } ] }
+            ]
+          }
+        ],
+        "firingTriggerId": ["903"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "notes": "Template Eko Verso: lead = clique que abre o WhatsApp (evento whatsapp_click do site). Evento-chave no GA4."
+      }
+    ],
+    "trigger": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "903",
+        "name": "CE - whatsapp_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "whatsapp_click" }
+            ]
+          }
+        ]
+      }
+    ],
+    "variable": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "904",
+        "name": "CONST - GA4 ID",
+        "type": "c",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "value", "value": "G-PREENCHER" }
+        ],
+        "notes": "Unico ponto a trocar ao replicar para outro cliente."
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "905",
+        "name": "DLV - servico",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "BOOLEAN", "key": "setDefaultValue", "value": "false" },
+          { "type": "TEMPLATE", "key": "name", "value": "servico" }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "906",
+        "name": "DLV - origem_anuncio",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "BOOLEAN", "key": "setDefaultValue", "value": "false" },
+          { "type": "TEMPLATE", "key": "name", "value": "origem_anuncio" }
+        ]
+      }
+    ]
+  }
+}
