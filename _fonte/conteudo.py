@@ -9,14 +9,15 @@ CLINICA = {
     "nome": "Clínica Guadalupe",
     "tipo": "Clínica de Desenvolvimento Infantil",    # aparece no topo e no Google
     "cnpj": "42.506.895/0001-80",
+    "razao_social": "Ingrid Roberta Medeiros Costa Ourem LTDA",
     "cidade": "João Pessoa",
     "uf": "PB",
     "whatsapp": None,            # só números, com 55 + DDD. Ex.: "5583999999999"
     "telefone_exibicao": None,   # Ex.: "(83) 99999-9999"
-    "rua": None,                 # Ex.: "Av. Exemplo, 123"
-    "bairro": None,
-    "bairro_curto": None,        # como o bairro aparece nos títulos
-    "cep": None,
+    "rua": "Rua Antônio Justino de Andrade, 169",
+    "bairro": "Jardim Oceania",
+    "bairro_curto": "Jardim Oceania",
+    "cep": "58037-068",
     "rt_rotulo": None,           # "Responsável técnica" ou "Responsável técnico"
     "rt_nome": None,
     "rt_cargo": None,            # Ex.: "Psicóloga"
