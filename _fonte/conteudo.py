@@ -12,16 +12,16 @@ CLINICA = {
     "razao_social": "Ingrid Roberta Medeiros Costa Ourem LTDA",
     "cidade": "João Pessoa",
     "uf": "PB",
-    "whatsapp": None,            # só números, com 55 + DDD. Ex.: "5583999999999"
-    "telefone_exibicao": None,   # Ex.: "(83) 99999-9999"
+    "whatsapp": "5583998628610",            # só números, com 55 + DDD. Ex.: "5583999999999"
+    "telefone_exibicao": "(83) 99862-8610",   # Ex.: "(83) 99999-9999"
     "rua": "Rua Antônio Justino de Andrade, 169",
     "bairro": "Jardim Oceania",
     "bairro_curto": "Jardim Oceania",
     "cep": "58037-068",
-    "rt_rotulo": None,           # "Responsável técnica" ou "Responsável técnico"
-    "rt_nome": None,
-    "rt_cargo": None,            # Ex.: "Psicóloga"
-    "rt_registro": None,         # Ex.: "CRP-13/00000"
+    "rt_rotulo": "Responsável técnica",           # "Responsável técnica" ou "Responsável técnico"
+    "rt_nome": "Ingrid Roberta Medeiros Costa Ourem",
+    "rt_cargo": "Psicóloga",            # Ex.: "Psicóloga"
+    "rt_registro": "CRP 13/7542",         # Ex.: "CRP-13/00000"
     "horario_curto": "Seg a sex, 8h às 19h",
     # Horários para o Google (schema.org). Ex.:
     # [{"dias": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "abre": "08:00", "fecha": "19:00"}]
@@ -30,7 +30,7 @@ CLINICA = {
     "gtm": None,                 # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
     "logo": "logo-guadalupe.png",  # logo completo (LPs e compartilhamento)
     "icone": "icone-guadalupe.png",  # só os quadrados (topo e ícone da aba)
-    "privacidade_data": None,    # data da política, ex.: "10 de dezembro de 2026"
+    "privacidade_data": "19 de junho de 2026",    # data da política, ex.: "10 de dezembro de 2026"
 }
 
 # Página principal (vitrine institucional).
