@@ -20,7 +20,7 @@ from urllib.parse import quote, urlparse
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
 from conteudo import (CLINICA as C, HOME, LP_PRINCIPAL as LP, ETAPAS, SERVICOS,  # noqa: E402
-                      REDIRECIONAMENTOS, MSG_HOME)
+                      REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS)
 
 E = html.escape
 
@@ -36,8 +36,9 @@ def conferir():
         for k in ("slug", "nome", "servico_msg", "h1", "sub", "description"):
             if not s.get(k):
                 faltando.append(f"SERVICOS[{s.get('slug', '?')}]['{k}']")
-    if C.get("logo") and not os.path.exists(os.path.join(RAIZ, "assets", C["logo"])):
-        faltando.append(f"arquivo assets/{C['logo']}")
+    for arq in [C.get("logo"), C.get("icone"), FOTO_TOPO[0]] + [f[0] for f in FOTOS]:
+        if arq and not os.path.exists(os.path.join(RAIZ, "assets", arq)):
+            faltando.append(f"arquivo assets/{arq}")
     if faltando:
         print("Faltam dados em _fonte/conteudo.py:\n  - " + "\n  - ".join(faltando))
         sys.exit(1)
@@ -100,19 +101,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(descricao)}">
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#16706a">
+<meta name="theme-color" content="#2a78a8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(descricao)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{C["url_base"]}assets/{C["logo"]}">
 <meta property="og:locale" content="pt_BR">
-<link rel="icon" href="{prefixo}assets/{C["logo"]}">
-<link rel="apple-touch-icon" href="{prefixo}assets/{C["logo"]}">
+<link rel="icon" href="{prefixo}assets/{C["icone"]}">
+<link rel="apple-touch-icon" href="{prefixo}assets/{C["icone"]}">
 <link rel="stylesheet" href="{prefixo}assets/site.css?v={V_CSS}">
 {ld}<script src="{prefixo}assets/site.js?v={V_JS}" defer></script>
 </head>
 <body{body}>
+<div class="faixa-cores" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={C["gtm"]}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -123,11 +125,12 @@ def topo(prefixo):
     return f"""<header class="topo">
   <div class="topo-in">
     <a class="marca" href="{prefixo or './'}" aria-label="{E(C["nome"])}, página inicial">
-      <img src="{prefixo}assets/{C["logo"]}" alt="" width="44" height="44">
+      <img src="{prefixo}assets/{C["icone"]}" alt="" width="44" height="44">
       <span><strong>{E(C["nome"])}</strong><small>{E(C["tipo"])}</small></span>
     </a>
     <nav class="menu" aria-label="Menu">
       <a href="{prefixo}#servicos">Serviços</a>
+      <a href="{prefixo}#espaco">Espaço</a>
       <a href="{prefixo}#onde-estamos">Onde estamos</a>
     </nav>
   </div>
@@ -189,10 +192,14 @@ def pagina_inicial():
         <span class="mais">Agendar avaliação →</span>
       </a>""" for s in SERVICOS)
     sobre = "\n".join(f"      <p>{E(p)}</p>" for p in HOME["sobre"])
+    fotos = "\n".join(
+        f'      <li><figure><img src="assets/{a}" alt="{E(alt)}" width="510" height="510" loading="lazy">'
+        f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS)
     etapas = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in ETAPAS)
     corpo = f"""{topo("")}<main>
 <section class="hero">
-  <div class="in">
+  <div class="in hero-grade">
+   <div>
     <p class="selo">{E(C["tipo"])} · {E(C["cidade"])}</p>
     <h1>{E(HOME["h1"])}</h1>
     <p class="lead">{E(HOME["lead"])}</p>
@@ -202,6 +209,8 @@ def pagina_inicial():
       <li>{ICONE_PIN}<span>{E(C["rua"])}, {E(C["bairro"])}</span></li>
       <li>{ICONE_RELOGIO}<span>{E(C["horario_curto"])}</span></li>
     </ul>
+   </div>
+   <div class="hero-foto"><img src="assets/{FOTO_TOPO[0]}" alt="{E(FOTO_TOPO[1])}" width="510" height="510"></div>
   </div>
 </section>
 <section class="secao" id="servicos" aria-labelledby="serv-titulo">
@@ -210,6 +219,14 @@ def pagina_inicial():
     <div class="grade-cards">
 {cards}
     </div>
+  </div>
+</section>
+<section class="secao" id="espaco" aria-labelledby="espaco-titulo">
+  <div class="in">
+    <h2 id="espaco-titulo">Nosso espaço</h2>
+    <ul class="galeria">
+{fotos}
+    </ul>
   </div>
 </section>
 <section class="secao destaque" aria-labelledby="sobre-titulo">
@@ -262,7 +279,7 @@ def pagina_lp(slug, h1, sub, description, selecionado=None):
     corpo = f"""<main class="lp">
   <section class="lp-card" aria-labelledby="lp-titulo">
     <a class="lp-logo" href="{p}" aria-label="{E(C["nome"])}, página inicial">
-      <img src="{p}assets/{C["logo"]}" alt="{E(C["nome"])}" width="88" height="88">
+      <img src="{p}assets/{C["logo"]}" alt="{E(C["nome"])}" width="150" height="141">
     </a>
     <h1 id="lp-titulo">{E(h1)}</h1>
     <p class="lp-sub">{E(sub)}</p>

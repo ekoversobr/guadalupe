@@ -28,26 +28,41 @@ CLINICA = {
     "horarios": None,
     "url_base": "https://ekoversobr.github.io/guadalupe/",
     "gtm": None,                 # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
-    "logo": None,                # arquivo em assets/, ex.: "logo-guadalupe.png"
+    "logo": "logo-guadalupe.png",  # logo completo (LPs e compartilhamento)
+    "icone": "icone-guadalupe.png",  # só os quadrados (topo e ícone da aba)
     "privacidade_data": None,    # data da política, ex.: "10 de dezembro de 2026"
 }
 
 # Página principal (vitrine institucional).
 HOME = {
-    "titulo_seo": None,          # Ex.: "Clínica de Desenvolvimento Infantil em João Pessoa | Clínica Guadalupe"
-    "description": None,         # até ~155 caracteres
-    "h1": None,
-    "lead": None,                # 1 ou 2 frases abaixo do título
-    "sobre": None,               # lista de parágrafos sobre a clínica
+    "titulo_seo": "Clínica de Desenvolvimento Infantil em João Pessoa | Clínica Guadalupe",
+    "description": "Psicologia, fonoaudiologia, terapia ocupacional, fisioterapia e mais para crianças no Jardim Oceania, João Pessoa. Agende pelo WhatsApp.",
+    "h1": "Clínica de Desenvolvimento Infantil em João Pessoa",
+    "lead": "Psicologia, fonoaudiologia, terapia ocupacional, fisioterapia e outras áreas em um só lugar, no Jardim Oceania. Fale com a equipe pelo WhatsApp e agende a avaliação.",
+    "sobre": [
+        "A Clínica Guadalupe reúne profissionais de diferentes áreas para acompanhar o desenvolvimento da criança, com acolhimento e escuta da família.",
+        "Quando a criança é acompanhada por mais de uma área, os profissionais conversam entre si para o cuidado seguir no mesmo rumo.",
+    ],
 }
 
 # Landing page principal de leads (destino padrão das campanhas): /avaliacao/
 LP_PRINCIPAL = {
     "slug": "avaliacao",
-    "h1": None,                  # Ex.: "Agende a avaliação do seu filho"
-    "sub": None,
-    "description": None,
+    "h1": "Agende a avaliação do seu filho",
+    "sub": "Conte o que você procura e a equipe da Guadalupe responde pelo WhatsApp.",
+    "description": "Agende a avaliação do seu filho na Clínica Guadalupe, clínica de desenvolvimento infantil no Jardim Oceania, João Pessoa.",
 }
+
+# Fotos do espaço (em assets/fotos/). Sem fotos de pacientes: divulgação de imagem de
+# criança só com autorização específica (Código de Cultura, regra 83).
+FOTO_TOPO = ("fotos/sala-integracao-sensorial.webp", "Sala de atendimento com balanço, rede e escada suspensos")
+FOTOS = [
+    ("fotos/fachada.webp", "Fachada da Clínica Guadalupe", "Fachada"),
+    ("fotos/recepcao.webp", "Recepção da Clínica Guadalupe", "Recepção"),
+    ("fotos/sala-integracao-sensorial.webp", "Sala com balanço, rede e escada suspensos", "Sala com balanços e escada"),
+    ("fotos/consultorio.webp", "Sala de atendimento com mesa e armários coloridos", "Sala de atendimento"),
+    ("fotos/sala-atendimento.webp", "Sala com parede de escalada e mesa infantil", "Sala com parede de escalada"),
+]
 
 # Etapas do "Como funciona" da página principal.
 ETAPAS = [
@@ -56,13 +71,46 @@ ETAPAS = [
     ("Avaliação com a equipe", "Na avaliação, o profissional explica as opções e os próximos passos para o caso."),
 ]
 
-# Serviços: cada um vira uma landing page em /<slug>/ e pode ser usado como sitelink.
+# Serviços: cada um vira uma página (rascunho de texto; quais viram LP de campanha: a definir) em /<slug>/ e pode ser usado como sitelink.
 # Modelo (copie, preencha e tire o #):
 # {"slug": "fonoaudiologia", "nome": "Fonoaudiologia", "servico_msg": "fonoaudiologia",
 #  "h1": "Fonoaudiologia infantil em João Pessoa",
 #  "sub": "Frase curta sobre o serviço, sem promessa de resultado.",
 #  "description": "Fonoaudiologia infantil em João Pessoa. Agende a avaliação na Clínica Guadalupe pelo WhatsApp."},
-SERVICOS = []
+SERVICOS = [
+    {"slug": "psicologia-infantil", "nome": "Psicologia infantil", "servico_msg": "psicologia",
+     "h1": "Psicologia infantil em João Pessoa",
+     "sub": "Acompanhamento das emoções, do comportamento e das relações da criança, com orientação à família.",
+     "description": "Psicologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "fonoaudiologia", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
+     "h1": "Fonoaudiologia infantil em João Pessoa",
+     "sub": "Fala, linguagem, comunicação e alimentação da criança.",
+     "description": "Fonoaudiologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "terapia-ocupacional", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
+     "h1": "Terapia ocupacional infantil em João Pessoa",
+     "sub": "Autonomia nas atividades do dia a dia, coordenação e respostas sensoriais.",
+     "description": "Terapia ocupacional infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "fisioterapia-infantil", "nome": "Fisioterapia infantil", "servico_msg": "fisioterapia",
+     "h1": "Fisioterapia infantil em João Pessoa",
+     "sub": "Desenvolvimento motor: postura, equilíbrio e movimento.",
+     "description": "Fisioterapia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "psicopedagogia", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
+     "h1": "Psicopedagogia em João Pessoa",
+     "sub": "Dificuldades de aprendizagem, leitura, escrita e rotina de estudos.",
+     "description": "Psicopedagogia em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "nutricao-infantil", "nome": "Nutrição infantil", "servico_msg": "nutrição",
+     "h1": "Nutrição infantil em João Pessoa",
+     "sub": "Alimentação da criança, seletividade alimentar e hábitos à mesa.",
+     "description": "Nutrição infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "consulta-medica", "nome": "Consulta médica", "servico_msg": "consulta médica",
+     "h1": "Consulta médica na Clínica Guadalupe",
+     "sub": "Consultas com hora marcada. Pergunte pelo WhatsApp qual especialidade está disponível.",
+     "description": "Consulta médica na Clínica Guadalupe. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+    {"slug": "praticas-integrativas", "nome": "Práticas integrativas", "servico_msg": "práticas integrativas",
+     "h1": "Práticas integrativas em João Pessoa",
+     "sub": "Práticas integrativas e complementares em saúde, conforme avaliação.",
+     "description": "Práticas integrativas em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+]
 
 # Mensagem dos botões da página principal (o site acrescenta o código de atendimento no fim).
 MSG_HOME = ("Olá, tudo bem? Cliquei no anúncio da Clínica Guadalupe no Google, fui ao site e cliquei "
