@@ -142,7 +142,7 @@ details p { margin: .6em 0 0; color: #34405a; }
 .faixa-cores span:nth-child(5) { background: var(--g-lilas); }
 
 /* Galeria "Nosso espaço" */
-.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 .galeria figure { margin: 0; }
 .galeria img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; display: block; background: var(--azul-claro); }
 .galeria figcaption { font-size: .9rem; color: var(--suave); margin-top: 6px; }
