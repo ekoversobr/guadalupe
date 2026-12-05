@@ -151,3 +151,13 @@ details p { margin: .6em 0 0; color: #34405a; }
 .hero-grade { display: grid; gap: 28px; align-items: center; }
 .hero-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block; box-shadow: 0 12px 34px rgba(29,58,82,.16); }
 @media (min-width: 860px) { .hero-grade { grid-template-columns: 1.1fr .9fr; } }
+
+/* Lupa das fotos */
+.galeria img, .hero-foto img { cursor: zoom-in; }
+.lupa { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 20, 30, .88); display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+.lupa[hidden] { display: none; }
+.lupa figure { margin: 0; text-align: center; }
+.lupa img { width: min(92vw, 80vh, 720px); height: auto; border-radius: 12px; display: block; margin: 0 auto; cursor: default; }
+.lupa figcaption { color: #fff; margin-top: 10px; font-size: 1rem; }
+.lupa-fechar { position: absolute; top: 10px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+body.lupa-aberta { overflow: hidden; }

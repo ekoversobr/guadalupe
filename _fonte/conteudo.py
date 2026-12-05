@@ -112,9 +112,10 @@ SERVICOS = [
      "description": "Práticas integrativas em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
 ]
 
-# Mensagem dos botões da página principal (o site acrescenta o código de atendimento no fim).
-MSG_HOME = ("Olá, tudo bem? Cliquei no anúncio da Clínica Guadalupe no Google, fui ao site e cliquei "
-            "no botão do WhatsApp e gostaria de mais informações.")
+# Mensagem dos botões da página principal (visita orgânica) (o site acrescenta o código de atendimento no fim).
+MSG_HOME = ("Olá! Tudo bem? 😊\n"
+            "Estou entrando em contato com a Clínica Guadalupe pelo site e gostaria de conhecer melhor "
+            "os serviços oferecidos e receber mais informações sobre os atendimentos e agendamentos.")
 
 # Endereços antigos que devem redirecionar (mantendo o gclid). "" = página principal.
 REDIRECIONAMENTOS = {}

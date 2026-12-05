@@ -112,4 +112,47 @@
       avisarGTM(ev.currentTarget.getAttribute("data-servico"));
     });
   }
+  // Fotos da vitrine: clique abre a foto ampliada. Fecha no X, fora da foto ou com Esc.
+  var fotos = document.querySelectorAll(".galeria img, .hero-foto img");
+  if (fotos.length) {
+    var caixa = document.createElement("div");
+    caixa.className = "lupa";
+    caixa.setAttribute("role", "dialog");
+    caixa.setAttribute("aria-modal", "true");
+    caixa.hidden = true;
+    caixa.innerHTML = '<button type="button" class="lupa-fechar" aria-label="Fechar">×</button>' +
+      '<figure><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(caixa);
+    var grande = caixa.querySelector("img");
+    var legenda = caixa.querySelector("figcaption");
+    var origem = null;
+    var fechar = function () {
+      caixa.hidden = true;
+      document.body.classList.remove("lupa-aberta");
+      if (origem) origem.focus();
+    };
+    var abrir = function (img) {
+      origem = img;
+      grande.src = img.currentSrc || img.src;
+      grande.alt = img.alt;
+      var fig = img.closest("figure");
+      var cap = fig && fig.querySelector("figcaption");
+      legenda.textContent = cap ? cap.textContent : img.alt;
+      caixa.hidden = false;
+      document.body.classList.add("lupa-aberta");
+      caixa.querySelector(".lupa-fechar").focus();
+    };
+    for (var j = 0; j < fotos.length; j++) {
+      var f = fotos[j];
+      f.setAttribute("tabindex", "0");
+      f.setAttribute("role", "button");
+      f.setAttribute("aria-label", "Ampliar foto: " + f.alt);
+      f.addEventListener("click", function (ev) { abrir(ev.currentTarget); });
+      f.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); abrir(ev.currentTarget); }
+      });
+    }
+    caixa.addEventListener("click", function (ev) { if (ev.target !== grande) fechar(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !caixa.hidden) fechar(); });
+  }
 })();
