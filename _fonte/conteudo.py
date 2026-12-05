@@ -27,7 +27,7 @@ CLINICA = {
     # [{"dias": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "abre": "08:00", "fecha": "19:00"}]
     "horarios": [{"dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "08:00", "fecha": "19:00"}],
     "url_base": "https://ekoversobr.github.io/guadalupe/",
-    "gtm": None,                 # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
+    "gtm": "GTM-TLVG8JJH",                # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
     "logo": "logo-guadalupe.png",  # logo completo (LPs e compartilhamento)
     "icone": "icone-guadalupe.png",  # só os quadrados (topo e ícone da aba)
     "privacidade_data": "19 de junho de 2026",    # data da política, ex.: "10 de dezembro de 2026"
