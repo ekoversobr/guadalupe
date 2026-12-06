@@ -131,7 +131,28 @@ SERVICOS = [
     {"slug": "terapia-ocupacional", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
      "h1": "Terapia ocupacional infantil em João Pessoa",
      "sub": "Ajuda a criança a ganhar autonomia no dia a dia (vestir-se, comer sozinha, segurar o lápis, brincar) e a lidar com sensibilidades a barulho, texturas e outros estímulos.",
-     "description": "Terapia ocupacional infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "description": "Terapia ocupacional infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     # --- LP completa (rascunho; revisar com a profissional da área) ---
+     "sinais": [
+         "Dificuldade para se vestir, comer sozinha ou cuidar da higiene para a idade",
+         "Segura o lápis com dificuldade, cansa ao desenhar ou evita recortar e pintar",
+         "Incômodo forte com barulho, roupas, etiquetas, texturas de comida ou ao cortar cabelo e unhas",
+         "Procura muito movimento, não para quieta ou se machuca sem perceber",
+         "Parece desajeitada, tropeça muito ou tem dificuldade em brincadeiras de pegar e montar",
+         "Dificuldade com rotinas, mudanças ou em manter a atenção nas tarefas",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte o que você percebe no dia a dia da criança. A equipe tira suas dúvidas e marca o melhor horário."),
+         ("Avaliação", "A terapeuta ocupacional conversa com a família sobre a rotina da criança. Depois observa como ela brinca, se movimenta e reage aos estímulos."),
+         ("Acompanhamento", "A terapeuta explica os próximos passos e passa orientações para a família aplicar em casa e na escola."),
+     ],
+     "faq": [
+         ("O que é integração sensorial?", "É uma abordagem da terapia ocupacional para a criança que reage demais ou de menos a sons, toques e movimentos. Na clínica, o atendimento usa salas com balanços, rede e escada suspensos."),
+         ("A família participa do atendimento?", "Sim. A família recebe orientações para adaptar a rotina e estimular a autonomia da criança no dia a dia."),
+     ],
+     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
+     "equipe": [{"cargo": "Terapeuta ocupacional", "nome": None, "registro": None}],
+     },
     {"slug": "fisioterapia-infantil", "nome": "Fisioterapia infantil", "servico_msg": "fisioterapia",
      "h1": "Fisioterapia infantil em João Pessoa",
      "sub": "Acompanha o desenvolvimento motor: atraso para sentar, engatinhar ou andar, quedas frequentes, pouco equilíbrio, má postura ou andar na ponta dos pés.",
