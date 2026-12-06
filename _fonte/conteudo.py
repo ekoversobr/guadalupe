@@ -106,7 +106,28 @@ SERVICOS = [
     {"slug": "fonoaudiologia", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
      "h1": "Fonoaudiologia infantil em João Pessoa",
      "sub": "Para a criança que demora a falar, troca sons, gagueja ou tem dificuldade de se expressar e de entender. Também cuida da mastigação, da deglutição e da respiração.",
-     "description": "Fonoaudiologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "description": "Fonoaudiologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     # --- LP completa (rascunho; revisar com a profissional da área) ---
+     "sinais": [
+         "Fala poucas palavras para a idade ou demora a formar frases",
+         "Troca, omite ou distorce sons (por exemplo, \"tasa\" em vez de \"casa\")",
+         "Gagueira ou fala com muitas pausas e repetições",
+         "Dificuldade de entender o que dizem ou de seguir instruções simples",
+         "Respira pela boca, baba muito ou tem dificuldade para mastigar e engolir",
+         "Queixas da escola sobre fala, leitura ou escrita",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte o que você percebe na fala da criança. A equipe tira suas dúvidas e marca o melhor horário."),
+         ("Avaliação", "A fonoaudióloga conversa com a família sobre a história da criança. Depois avalia a fala, a linguagem e a parte oral, com brincadeiras."),
+         ("Acompanhamento", "A fonoaudióloga explica os próximos passos e passa orientações para a família praticar em casa."),
+     ],
+     "faq": [
+         ("Com que idade devo procurar a fono?", "Não precisa esperar uma idade certa. Se algo na fala, na compreensão ou na alimentação preocupa, vale marcar a avaliação."),
+         ("A família participa do atendimento?", "Sim. A família recebe orientações para estimular a criança no dia a dia, entre uma sessão e outra."),
+     ],
+     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
+     "equipe": [{"cargo": "Fonoaudióloga", "nome": None, "registro": None}],
+     },
     {"slug": "terapia-ocupacional", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
      "h1": "Terapia ocupacional infantil em João Pessoa",
      "sub": "Ajuda a criança a ganhar autonomia no dia a dia (vestir-se, comer sozinha, segurar o lápis, brincar) e a lidar com sensibilidades a barulho, texturas e outros estímulos.",
