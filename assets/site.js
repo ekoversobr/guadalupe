@@ -88,8 +88,11 @@
         return;
       }
       var pedido = proc === "uma avaliação" ? "agendar uma avaliação" : "agendar uma avaliação de " + proc;
-      var msg = "Olá, tudo bem? Me chamo " + nome + ". Cliquei no anúncio da " + MARCA + " no Google e gostaria de " +
-        pedido + ". (cód. " + dados.codigo + ")";
+      // "Cliquei no anúncio" só quando a visita veio de um anúncio (gclid guardado).
+      var msg = dados.gclid
+        ? "Olá, tudo bem? Me chamo " + nome + ". Cliquei no anúncio da " + MARCA + " no Google e gostaria de " + pedido + "."
+        : "Olá, tudo bem? Me chamo " + nome + ". Gostaria de " + pedido + " na " + MARCA + ".";
+      msg += " (cód. " + dados.codigo + ")";
       envio.href = "https://wa.me/" + envio.href.split("wa.me/")[1].split("?")[0] + "?text=" + encodeURIComponent(msg);
       avisarGTM(proc);
       aviso.textContent = fora ? "Abrindo o WhatsApp… A equipe responde a partir das 8h do próximo dia útil." : "Abrindo o WhatsApp…";
