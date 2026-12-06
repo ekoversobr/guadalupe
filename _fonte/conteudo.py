@@ -81,7 +81,28 @@ SERVICOS = [
     {"slug": "psicologia-infantil", "nome": "Psicologia infantil", "servico_msg": "psicologia",
      "h1": "Psicologia infantil em João Pessoa",
      "sub": "Cuida das emoções e do comportamento da criança: ansiedade, medos, birras intensas, agressividade, isolamento ou dificuldade de se relacionar. O atendimento usa brincadeiras e jogos, com orientação à família.",
-     "description": "Psicologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "description": "Psicologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     # --- LP completa (rascunho; revisar com a profissional da área) ---
+     "sinais": [
+         "Medos ou ansiedade que atrapalham a rotina, o sono ou a ida à escola",
+         "Birras muito intensas, agressividade ou irritação frequente",
+         "Isolamento, timidez excessiva ou dificuldade de fazer amigos",
+         "Mudança de comportamento depois de separação, luto, mudança de casa ou de escola",
+         "Dificuldade de se separar dos pais ou de lidar com frustrações",
+         "Queixas da escola sobre comportamento ou convivência",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte o que está acontecendo. A equipe tira suas dúvidas e marca o melhor horário."),
+         ("Avaliação", "Primeiro a psicóloga conversa com a família. Depois conhece a criança, com brincadeiras e jogos."),
+         ("Acompanhamento", "A psicóloga explica os próximos passos e orienta a família ao longo do cuidado."),
+     ],
+     "faq": [
+         ("A família participa do atendimento?", "Sim. Além das sessões com a criança, a família recebe orientação para lidar com as situações do dia a dia."),
+         ("Como é a primeira consulta?", "É uma conversa com os responsáveis para entender a história e o que preocupa. Depois a psicóloga conhece a criança e explica como pode ser o acompanhamento."),
+     ],
+     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
+     "equipe": [{"cargo": "Psicóloga infantil", "nome": None, "registro": None}],
+     },
     {"slug": "fonoaudiologia", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
      "h1": "Fonoaudiologia infantil em João Pessoa",
      "sub": "Para a criança que demora a falar, troca sons, gagueja ou tem dificuldade de se expressar e de entender. Também cuida da mastigação, da deglutição e da respiração.",
@@ -111,6 +132,29 @@ SERVICOS = [
      "sub": "Abordagens complementares em saúde, usadas junto com o acompanhamento da criança e indicadas conforme a avaliação. Pergunte pelo WhatsApp quais práticas estão disponíveis.",
      "description": "Práticas integrativas em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
 ]
+
+# Selos da abertura das LPs completas.
+SELOS = ["Convênio e particular", "Sem encaminhamento médico", "Estacionamento acessível", "Todas as idades"]
+
+# "Por que a Guadalupe" (igual em todas as LPs completas).
+DIFERENCIAIS = [
+    ("Várias áreas em um só lugar", "Psicologia, fonoaudiologia, terapia ocupacional, fisioterapia e outras áreas. Quando a criança precisa de mais de uma, os profissionais conversam entre si."),
+    ("Espaço pensado para crianças", "Salas com balanços, rede, parede de escalada e materiais para o atendimento com brincadeiras."),
+    ("A família junto no cuidado", "Escuta e orientação aos pais e responsáveis em todas as etapas."),
+]
+
+# Perguntas frequentes comuns a todas as LPs completas (vão depois das do serviço).
+FAQ_GERAL = [
+    ("Atende qual idade?", "Todas as idades, com foco no atendimento de crianças."),
+    ("Preciso de encaminhamento médico?", "Não. Você pode agendar direto pelo WhatsApp."),
+    ("Atende convênio?", "Atendemos particular e convênios. Pergunte pelo WhatsApp se o seu plano é aceito."),
+    ("Tem estacionamento?", "Sim, estacionamento na frente da clínica, com acesso para pessoas com deficiência ou mobilidade reduzida."),
+]
+
+# Avaliações reais do Google (copiar do perfil). Lista vazia = seção não aparece.
+# Formato: ("Nome como aparece no Google", "Texto da avaliação", 5)
+AVALIACOES = []
+GOOGLE_PERFIL = ""   # link do perfil no Google Maps (botão "Ver todas no Google")
 
 # Mensagem dos botões da página principal (visita orgânica) (o site acrescenta o código de atendimento no fim).
 MSG_HOME = ("Olá! Tudo bem? 😊\n"

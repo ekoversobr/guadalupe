@@ -20,7 +20,8 @@ from urllib.parse import quote, urlparse
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
 from conteudo import (CLINICA as C, HOME, LP_PRINCIPAL as LP, ETAPAS, SERVICOS,  # noqa: E402
-                      REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS)
+                      REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS,
+                      SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL)
 
 E = html.escape
 
@@ -266,6 +267,175 @@ def pagina_inicial():
     escrever("index.html", pagina)
 
 
+ICONE_CHECK = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" '
+               'd="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>')
+ICONE_PESSOA = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" '
+                'd="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>')
+
+
+def formulario_wa(p, selecionado):
+    opcoes = "\n".join(
+        f'          <option value="{E(s["servico_msg"])}"{" selected" if s["slug"] == selecionado else ""}>{E(s["nome"])}</option>'
+        for s in SERVICOS)
+    geral = "" if selecionado else " selected"
+    return f"""<form id="form-agendar" class="form-wa" novalidate>
+      <label for="nome">Seu nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" placeholder="Como podemos chamar você?" required>
+      <label for="procedimento">Serviço</label>
+      <select id="procedimento" name="procedimento">
+{opcoes}
+          <option value="uma avaliação"{geral}>Ainda não sei / avaliação geral</option>
+      </select>
+      <p class="fora-horario" data-fora-horario hidden>Estamos fora do horário agora. Envie sua mensagem: a equipe responde a partir das 8h do próximo dia útil.</p>
+      <button type="submit" class="btn btn-wa btn-largo">{icone_wa(p, 24)}<span>Agendar pelo WhatsApp</span></button>
+      <p id="form-aviso" class="lp-aviso" role="status" aria-live="polite"></p>
+    </form>
+    <a id="wa-envio" class="oculto" href="https://wa.me/{C["whatsapp"]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">WhatsApp</a>"""
+
+
+def pagina_lp_completa(s):
+    """LP longa: abertura com fachada ao fundo, sinais, como funciona, diferenciais,
+    espaço, equipe, avaliações, perguntas, local e formulário no fim."""
+    p = "../"
+    servico = s["servico_msg"]
+    selos = "".join(f"<li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in SELOS)
+    sinais = "\n".join(f"      <li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in s["sinais"])
+    como = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in s["como"])
+    difs = "\n".join(f'      <div class="dif"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in DIFERENCIAIS)
+    fotos = "\n".join(
+        f'      <li><figure><img src="{p}assets/{a}" alt="{E(alt)}" width="510" height="510" loading="lazy">'
+        f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS[1:4])
+    perguntas = list(s.get("faq", [])) + FAQ_GERAL
+    faq = "\n".join(f"      <details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in perguntas)
+
+    equipe = ""
+    if s.get("equipe"):
+        cards = []
+        for m in s["equipe"]:
+            linhas = f'<p class="eq-cargo">{E(m["cargo"])}</p>'
+            if m.get("nome"):
+                linhas = f'<p class="eq-nome">{E(m["nome"])}</p>' + linhas
+            if m.get("registro"):
+                linhas += f'<p class="eq-reg">{E(m["registro"])}</p>'
+            cards.append(f'      <div class="eq-card"><span class="eq-foto">{ICONE_PESSOA}</span><div>{linhas}</div></div>')
+        cards.append(f'      <div class="eq-card eq-rt"><span class="eq-foto">{ICONE_PESSOA}</span><div>'
+                     f'<p class="eq-nome">{E(C["rt_nome"])}</p><p class="eq-cargo">{E(C["rt_rotulo"])} · {E(C["rt_cargo"])}</p>'
+                     f'<p class="eq-reg">{E(C["rt_registro"])}</p></div></div>')
+        equipe = f"""<section class="secao" aria-labelledby="eq-titulo">
+  <div class="in">
+    <h2 id="eq-titulo">Quem atende</h2>
+    <div class="grade-eq">
+{chr(10).join(cards)}
+    </div>
+  </div>
+</section>
+"""
+
+    avals = ""
+    if AVALIACOES:
+        itens = "\n".join(
+            f'      <figure class="aval"><p class="estrelas" aria-label="{n} de 5 estrelas">{"★" * n}</p>'
+            f'<blockquote>{E(t)}</blockquote><figcaption>{E(nome)} · Google</figcaption></figure>'
+            for nome, t, n in AVALIACOES)
+        link = (f'<p class="centro"><a class="btn btn-claro" href="{E(GOOGLE_PERFIL)}" target="_blank" rel="noopener">'
+                f'Ver todas no Google</a></p>') if GOOGLE_PERFIL else ""
+        avals = f"""<section class="secao destaque" aria-labelledby="av-titulo">
+  <div class="in">
+    <h2 id="av-titulo">O que as famílias dizem</h2>
+    <div class="grade-av">
+{itens}
+    </div>
+    {link}
+  </div>
+</section>
+"""
+
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in perguntas]}
+
+    corpo = f"""<header class="topo topo-lp">
+  <div class="topo-in">
+    <a class="marca" href="{p}" aria-label="{E(C["nome"])}, página inicial">
+      <img src="{p}assets/{C["icone"]}" alt="" width="40" height="40">
+      <span><strong>{E(C["nome"])}</strong><small>{E(C["tipo"])}</small></span>
+    </a>
+    {botao_wa("WhatsApp", "btn btn-wa btn-sm", p, servico)}
+  </div>
+</header>
+<main>
+<section class="lp-hero">
+  <div class="in">
+    <p class="lp-local">{ICONE_PIN}<span>{E(C["bairro_curto"])}, {E(C["cidade"])} · {E(C["horario_curto"])}</span></p>
+    <h1>{E(s["h1"])}</h1>
+    <p class="lp-lead">{E(s["sub"])}</p>
+    <a class="btn btn-wa btn-hero" href="#agendar">{icone_wa(p, 22)}<span>Agendar avaliação</span></a>
+    <ul class="selos">{selos}</ul>
+  </div>
+</section>
+<section class="secao destaque" aria-labelledby="sinais-titulo">
+  <div class="in">
+    <h2 id="sinais-titulo">Quando procurar</h2>
+    <p class="nota">Alguns sinais de que vale conversar com uma profissional:</p>
+    <ul class="sinais">
+{sinais}
+    </ul>
+    <p><a class="btn btn-wa" href="#agendar">{icone_wa(p, 22)}<span>Quero agendar</span></a></p>
+  </div>
+</section>
+<section class="secao" aria-labelledby="como-titulo">
+  <div class="in">
+    <h2 id="como-titulo">Como funciona</h2>
+    <ol class="etapas">
+{como}
+    </ol>
+  </div>
+</section>
+<section class="secao destaque" aria-labelledby="dif-titulo">
+  <div class="in">
+    <h2 id="dif-titulo">Por que a {E(C["nome"])}</h2>
+    <div class="grade-dif">
+{difs}
+    </div>
+  </div>
+</section>
+<section class="secao" aria-labelledby="espaco-titulo">
+  <div class="in">
+    <h2 id="espaco-titulo">Nosso espaço</h2>
+    <ul class="galeria galeria-3">
+{fotos}
+    </ul>
+  </div>
+</section>
+{equipe}{avals}<section class="secao{"" if avals else " destaque"}" aria-labelledby="faq-titulo">
+  <div class="in estreito">
+    <h2 id="faq-titulo">Perguntas frequentes</h2>
+{faq}
+  </div>
+</section>
+<section class="secao" aria-labelledby="onde-titulo">
+  <div class="in">
+    <h2 id="onde-titulo">Onde estamos</h2>
+    <p class="info">{ICONE_PIN}<span>{E(C["rua"])}<br>{E(C["bairro"])}, {E(C["cidade"])} - {E(C["uf"])} · CEP {E(C["cep"])}<br>Estacionamento acessível na frente da clínica</span></p>
+    <p class="info">{ICONE_RELOGIO}<span>{E(C["horario_curto"])} · com horário agendado</span></p>
+    <p><a class="btn btn-claro" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
+  </div>
+</section>
+<section class="lp-final" id="agendar" aria-labelledby="ag-titulo">
+  <div class="lp-card">
+    <h2 id="ag-titulo">Agende a avaliação</h2>
+    <p class="lp-sub">Informe seu nome e o WhatsApp abre com a mensagem pronta para enviar.</p>
+    {formulario_wa(p, s["slug"])}
+    <p class="lp-nota">{E(C["horario_curto"])}</p>
+  </div>
+</section>
+</main>
+"""
+    ld = jsonld_clinica()
+    cab = cabeca(f'{s["h1"]} | {C["nome"]}', s["description"], s["slug"] + "/", p, ld, "pagina-lpc")
+    cab = cab.replace("<script src=", '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + "</script>\n<script src=", 1)
+    escrever(f'{s["slug"]}/index.html', cab + corpo + rodape(p))
+
+
 def pagina_lp(slug, h1, sub, description, selecionado=None):
     """Landing page enxuta: cartão com título, formulário curto e botão para o WhatsApp.
 
@@ -386,7 +556,10 @@ if __name__ == "__main__":
     pagina_inicial()
     pagina_lp(LP["slug"], LP["h1"], LP["sub"], LP["description"])
     for s in SERVICOS:
-        pagina_lp(s["slug"], s["h1"], s["sub"], s["description"], selecionado=s["slug"])
+        if s.get("sinais"):
+            pagina_lp_completa(s)
+        else:
+            pagina_lp(s["slug"], s["h1"], s["sub"], s["description"], selecionado=s["slug"])
     pagina_privacidade()
     redirecionamentos()
     pagina_404()

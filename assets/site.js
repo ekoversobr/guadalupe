@@ -92,9 +92,18 @@
         pedido + ". (cód. " + dados.codigo + ")";
       envio.href = "https://wa.me/" + envio.href.split("wa.me/")[1].split("?")[0] + "?text=" + encodeURIComponent(msg);
       avisarGTM(proc);
-      aviso.textContent = "Abrindo o WhatsApp…";
+      aviso.textContent = fora ? "Abrindo o WhatsApp… A equipe responde a partir das 8h do próximo dia útil." : "Abrindo o WhatsApp…";
       envio.click();
     });
+  }
+
+  // Aviso fora do horário (seg a sex, 8h às 19h, horário de João Pessoa, UTC-3 sem horário de verão).
+  var agora = new Date(Date.now() - 3 * 60 * 60 * 1000);
+  var dia = agora.getUTCDay(), hora = agora.getUTCHours();
+  var fora = dia === 0 || dia === 6 || hora < 8 || hora >= 19;
+  if (fora) {
+    var avisos = document.querySelectorAll("[data-fora-horario]");
+    for (var k = 0; k < avisos.length; k++) avisos[k].hidden = false;
   }
 
   var links = document.querySelectorAll("a[data-wa]");
