@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var ENDPOINT = ""; // PREENCHER: URL /exec do App da Web do Apps Script da planilha da Guadalupe
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbztYeJLI_IFy6JOBVhjhv_IIgWXCLas-7cagTQM1782GudWYtZyWnj8DMdf9TyF0QkeOg/exec"; // Apps Script da planilha de leads da Guadalupe
   var CHAVE = "guadalupe_atendimento";
   var VALIDADE_MS = 90 * 24 * 60 * 60 * 1000;
 
