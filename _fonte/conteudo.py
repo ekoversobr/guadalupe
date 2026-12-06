@@ -156,7 +156,28 @@ SERVICOS = [
     {"slug": "fisioterapia-infantil", "nome": "Fisioterapia infantil", "servico_msg": "fisioterapia",
      "h1": "Fisioterapia infantil em João Pessoa",
      "sub": "Acompanha o desenvolvimento motor: atraso para sentar, engatinhar ou andar, quedas frequentes, pouco equilíbrio, má postura ou andar na ponta dos pés.",
-     "description": "Fisioterapia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "description": "Fisioterapia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     # --- LP completa (rascunho; revisar com a profissional da área) ---
+     "sinais": [
+         "Demora para firmar a cabeça, rolar, sentar, engatinhar ou andar",
+         "Cai muito, tropeça com frequência ou tem pouco equilíbrio",
+         "Anda na ponta dos pés ou com os pés muito virados para dentro ou para fora",
+         "Corpo muito \"molinho\" ou muito rígido para a idade",
+         "Postura torta, ombros caídos ou cabeça sempre virada para o mesmo lado",
+         "Dificuldade para correr, pular ou subir escadas como as outras crianças",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte o que você percebe nos movimentos da criança. A equipe tira suas dúvidas e marca o melhor horário."),
+         ("Avaliação", "A fisioterapeuta conversa com a família sobre a história da criança. Depois observa como ela se movimenta, brinca, senta e anda."),
+         ("Acompanhamento", "A fisioterapeuta explica os próximos passos e passa orientações de posicionamento e estímulos para a família fazer em casa."),
+     ],
+     "faq": [
+         ("Bebê pode fazer fisioterapia?", "Sim. A fisioterapia acompanha desde bebês até crianças maiores. Se algo no desenvolvimento motor preocupa, não precisa esperar para marcar a avaliação."),
+         ("A família participa do atendimento?", "Sim. A família recebe orientações para estimular os movimentos da criança no dia a dia, entre uma sessão e outra."),
+     ],
+     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
+     "equipe": [{"cargo": "Fisioterapeuta", "nome": None, "registro": None}],
+     },
     {"slug": "psicopedagogia", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
      "h1": "Psicopedagogia em João Pessoa",
      "sub": "Para a criança com dificuldade na leitura, na escrita ou na matemática, ou com pouca atenção nos estudos. Identifica onde está a dificuldade e monta estratégias com a família e a escola.",
