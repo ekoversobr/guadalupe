@@ -108,8 +108,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{C["url_base"]}assets/{C["logo"]}">
 <meta property="og:locale" content="pt_BR">
-<link rel="icon" href="{prefixo}assets/{C["icone"]}">
-<link rel="apple-touch-icon" href="{prefixo}assets/{C["icone"]}">
+<link rel="icon" href="{prefixo}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{prefixo}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{prefixo}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{prefixo}assets/site.css?v={V_CSS}">
 {ld}<script src="{prefixo}assets/site.js?v={V_JS}" defer></script>
 </head>
