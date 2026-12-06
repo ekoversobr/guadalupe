@@ -76,6 +76,13 @@ p { margin: 0 0 1em; }
 .card-trat:hover { border-color: var(--azul); box-shadow: 0 6px 20px rgba(42,120,168,.10); }
 .card-trat p { color: var(--suave); margin-bottom: .6em; }
 .mais { color: var(--azul); font-weight: 600; font-size: .95rem; }
+/* Cards de serviço com as cores dos quadrados do logo */
+.grade-cards .card-trat { --cor: var(--g-azul); border-top: 5px solid var(--cor); background: color-mix(in srgb, var(--cor) 9%, #fff); }
+.grade-cards .card-trat:nth-child(5n+2) { --cor: var(--g-verde); }
+.grade-cards .card-trat:nth-child(5n+3) { --cor: var(--g-rosa); }
+.grade-cards .card-trat:nth-child(5n+4) { --cor: var(--g-amarelo); }
+.grade-cards .card-trat:nth-child(5n+5) { --cor: var(--g-lilas); }
+.grade-cards .card-trat:hover { border-color: var(--cor); box-shadow: 0 6px 20px color-mix(in srgb, var(--cor) 25%, transparent); }
 
 .lista { padding-left: 1.2em; margin: 0 0 1em; }
 .lista li { margin-bottom: .4em; }
