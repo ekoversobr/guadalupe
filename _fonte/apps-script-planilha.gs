@@ -14,7 +14,7 @@
  *
  * O site envia só o código (ex.: GD7F3K), o GCLID e a página. Nenhum dado pessoal.
  */
-const PLANILHA_ID = 'PREENCHER_ID_DA_PLANILHA';
+const PLANILHA_ID = '1UnNxK3ImCVb7QpE6Y7gWBj66jRGCjxdekXqlTDViyTM';
 const ABA = 'Cliques do site';
 
 function doPost(e) {
