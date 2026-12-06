@@ -166,8 +166,8 @@ body.lupa-aberta { overflow: hidden; }
 .topo-lp .btn-sm { padding: 8px 14px; }
 .topo-lp .marca small { display: none; }
 .lp-hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; padding: 40px 0 36px; }
-.lp-hero::before { content: ""; position: absolute; inset: -20px; z-index: -2; background: url("fotos/fachada.webp") center / cover no-repeat; filter: blur(5px); transform: scale(1.06); }
-.lp-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,44,64,.72), rgba(20,44,64,.58)); }
+.lp-hero::before { content: ""; position: absolute; inset: -20px; z-index: -2; background: url("fotos/fachada.webp") center 22% / cover no-repeat; filter: blur(2px); transform: scale(1.03); }
+.lp-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,44,64,.55) 0%, rgba(20,44,64,.78) 55%, rgba(20,44,64,.85) 100%); }
 .lp-hero h1 { color: #fff; font-size: clamp(1.75rem, 7vw, 3rem); margin-bottom: .35em; }
 .lp-lead { font-size: 1.05rem; color: #e9f1f8; max-width: 680px; }
 .lp-local { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: #d6e6f2; margin-bottom: 12px; }
@@ -230,4 +230,9 @@ body.lupa-aberta { overflow: hidden; }
   .grade-eq { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .grade-av { grid-template-columns: repeat(3, 1fr); }
   .galeria-3 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 559px) {
+  .lp-hero { padding-top: 175px; }
+  .lp-hero::before { inset: 0; background: #142c40 url("fotos/fachada.webp") center -30px / 100% auto no-repeat; filter: blur(1.5px); transform: none; }
+  .lp-hero::after { background: linear-gradient(180deg, rgba(20,44,64,.15) 0px, rgba(20,44,64,.25) 120px, rgba(20,44,64,.92) 230px, #142c40 330px); }
 }
