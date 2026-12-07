@@ -87,7 +87,8 @@
         form.nome.focus();
         return;
       }
-      var pedido = proc === "uma avaliação" ? "agendar uma avaliação" : "agendar uma avaliação de " + proc;
+      var pedido = proc === "uma avaliação" ? "agendar uma avaliação"
+        : proc.indexOf("consulta") === 0 ? "agendar uma " + proc : "agendar uma avaliação de " + proc;
       // "Cliquei no anúncio" só quando a visita veio de um anúncio (gclid guardado).
       var msg = dados.gclid
         ? "Olá, tudo bem? Me chamo " + nome + ". Cliquei no anúncio da " + MARCA + " no Google e gostaria de " + pedido + "."
