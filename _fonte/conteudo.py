@@ -19,7 +19,7 @@ CLINICA = {
     "bairro_curto": "Jardim Oceania",
     "cep": "58037-068",
     "rt_rotulo": "Responsável técnica",           # "Responsável técnica" ou "Responsável técnico"
-    "rt_nome": "Ingrid Roberta Medeiros Costa Ourem",
+    "rt_nome": "Ingrid Ourem",
     "rt_cargo": "Psicóloga",            # Ex.: "Psicóloga"
     "rt_registro": "CRP 13/7542",         # Ex.: "CRP-13/00000"
     "horario_curto": "Seg a sex, 8h às 19h",
@@ -36,9 +36,9 @@ CLINICA = {
 # Página principal (vitrine institucional).
 HOME = {
     "titulo_seo": "Clínica de Desenvolvimento Infantil em João Pessoa | Clínica Guadalupe",
-    "description": "Psicologia, fonoaudiologia, terapia ocupacional, fisioterapia e mais para crianças no Jardim Oceania, João Pessoa. Agende pelo WhatsApp.",
+    "description": "Psicologia, fonoaudiologia, terapia ocupacional, psicopedagogia e mais para crianças no Jardim Oceania, João Pessoa. Agende pelo WhatsApp.",
     "h1": "Clínica de Desenvolvimento Infantil em João Pessoa",
-    "lead": "Psicologia, fonoaudiologia, terapia ocupacional, fisioterapia e outras áreas em um só lugar, no Jardim Oceania. Fale com a equipe pelo WhatsApp e agende a avaliação.",
+    "lead": "Psicologia, fonoaudiologia, terapia ocupacional, psicopedagogia e outras áreas em um só lugar, no Jardim Oceania. Fale com a equipe pelo WhatsApp e agende a avaliação.",
     "sobre": [
         "A Clínica Guadalupe reúne profissionais de diferentes áreas para acompanhar o desenvolvimento da criança, com acolhimento e escuta da família.",
         "Quando a criança é acompanhada por mais de uma área, os profissionais conversam entre si para o cuidado seguir no mesmo rumo.",
@@ -71,13 +71,25 @@ ETAPAS = [
     ("Avaliação com a equipe", "Na avaliação, o profissional explica as opções e os próximos passos para o caso."),
 ]
 
+# Equipe (nomes e registros enviados pela clínica em 07/12/2026). Aparece na página
+# principal e, em cada serviço, na seção "Quem atende". Saiu da clínica = tirar daqui.
+EMERSON = {"nome": "Emerson Serafim Galdino Monteiro", "cargo": "Médico psiquiatra", "registro": "CRM 10431"}
+INGRID = {"nome": "Ingrid Ourem", "cargo": "Psicóloga", "registro": "CRP 13/7542"}
+LUIZ = {"nome": "Luiz Felipe Duarte dos Santos", "cargo": "Médico clínico geral", "registro": "CRM 15657"}
+RENATA = {"nome": "Renata Dias de Araújo Pereira", "cargo": "Psicopedagoga", "registro": "ABPP 2394-25"}
+THAINA = {"nome": "Thainá Fernanda Costa", "cargo": "Psicóloga", "registro": "CRP 13/9991"}
+AMANDA = {"nome": "Amanda Kathleen Lima Pereira", "cargo": "Fonoaudióloga", "registro": "CRFa 4-15040"}
+EQUIPE = [INGRID, THAINA, AMANDA, RENATA, LUIZ, EMERSON]
+
 # Serviços: cada um vira uma página (rascunho de texto; quais viram LP de campanha: a definir) em /<slug>/ e pode ser usado como sitelink.
 # Modelo (copie, preencha e tire o #):
 # {"slug": "fonoaudiologia", "nome": "Fonoaudiologia", "servico_msg": "fonoaudiologia",
 #  "h1": "Fonoaudiologia infantil em João Pessoa",
 #  "sub": "Frase curta sobre o serviço, sem promessa de resultado.",
 #  "description": "Fonoaudiologia infantil em João Pessoa. Agende a avaliação na Clínica Guadalupe pelo WhatsApp."},
-SERVICOS = [
+# Serviço pausado: "ativo": False. Ele some do site inteiro e o endereço passa a levar à
+# página principal. Para voltar, apague a linha "ativo" e gere de novo.
+TODOS_SERVICOS = [
     {"slug": "psicologia-infantil", "nome": "Psicologia infantil", "servico_msg": "psicologia",
      "h1": "Psicologia infantil em João Pessoa",
      "sub": "Cuida das emoções e do comportamento da criança: ansiedade, medos, birras intensas, agressividade, isolamento ou dificuldade de se relacionar. O atendimento usa brincadeiras e jogos, com orientação à família.",
@@ -100,8 +112,7 @@ SERVICOS = [
          ("A família participa do atendimento?", "Sim. Além das sessões com a criança, a família recebe orientação para lidar com as situações do dia a dia."),
          ("Como é a primeira consulta?", "É uma conversa com os responsáveis para entender a história e o que preocupa. Depois a psicóloga conhece a criança e explica como pode ser o acompanhamento."),
      ],
-     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
-     "equipe": [{"cargo": "Psicóloga infantil", "nome": None, "registro": None}],
+     "equipe": [INGRID, THAINA],
      },
     {"slug": "fonoaudiologia", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
      "h1": "Fonoaudiologia infantil em João Pessoa",
@@ -125,8 +136,7 @@ SERVICOS = [
          ("Com que idade devo procurar a fono?", "Não precisa esperar uma idade certa. Se algo na fala, na compreensão ou na alimentação preocupa, vale marcar a avaliação."),
          ("A família participa do atendimento?", "Sim. A família recebe orientações para estimular a criança no dia a dia, entre uma sessão e outra."),
      ],
-     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
-     "equipe": [{"cargo": "Fonoaudióloga", "nome": None, "registro": None}],
+     "equipe": [AMANDA],
      },
     {"slug": "terapia-ocupacional", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
      "h1": "Terapia ocupacional infantil em João Pessoa",
@@ -150,10 +160,11 @@ SERVICOS = [
          ("O que é integração sensorial?", "É uma abordagem da terapia ocupacional para a criança que reage demais ou de menos a sons, toques e movimentos. Na clínica, o atendimento usa salas com balanços, rede e escada suspensos."),
          ("A família participa do atendimento?", "Sim. A família recebe orientações para adaptar a rotina e estimular a autonomia da criança no dia a dia."),
      ],
-     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
+     # Quem atende. nome/registro = None até a clínica informar (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Terapeuta ocupacional", "nome": None, "registro": None}],
      },
-    {"slug": "fisioterapia-infantil", "nome": "Fisioterapia infantil", "servico_msg": "fisioterapia",
+    {"slug": "fisioterapia-infantil", "ativo": False,  # sem profissional no momento (07/12/2026)
+     "nome": "Fisioterapia infantil", "servico_msg": "fisioterapia",
      "h1": "Fisioterapia infantil em João Pessoa",
      "sub": "Acompanha o desenvolvimento motor: atraso para sentar, engatinhar ou andar, quedas frequentes, pouco equilíbrio, má postura ou andar na ponta dos pés.",
      "description": "Fisioterapia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -175,33 +186,95 @@ SERVICOS = [
          ("Bebê pode fazer fisioterapia?", "Sim. A fisioterapia acompanha desde bebês até crianças maiores. Se algo no desenvolvimento motor preocupa, não precisa esperar para marcar a avaliação."),
          ("A família participa do atendimento?", "Sim. A família recebe orientações para estimular os movimentos da criança no dia a dia, entre uma sessão e outra."),
      ],
-     # Quem atende. nome/registro = None até a clínica informar (o cartão mostra só o cargo).
+     # Quem atende. nome/registro = None até a clínica informar (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Fisioterapeuta", "nome": None, "registro": None}],
      },
     {"slug": "psicopedagogia", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
      "h1": "Psicopedagogia em João Pessoa",
      "sub": "Para a criança com dificuldade na leitura, na escrita ou na matemática, ou com pouca atenção nos estudos. Identifica onde está a dificuldade e monta estratégias com a família e a escola.",
-     "description": "Psicopedagogia em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "description": "Psicopedagogia em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     # --- LP completa (rascunho; revisar com a profissional da área) ---
+     "sinais": [
+         "Dificuldade para aprender a ler e escrever no ritmo da turma",
+         "Troca, omite ou inverte letras com frequência ao escrever",
+         "Lê, mas não consegue contar o que entendeu",
+         "Dificuldade com números, contas ou problemas de matemática",
+         "Perde a atenção nas tarefas, esquece o que estudou ou não termina as atividades",
+         "Evita estudar, chora na hora da lição ou diz que não é capaz",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte o que você percebe nos estudos da criança. A equipe tira suas dúvidas e marca o melhor horário."),
+         ("Avaliação", "A psicopedagoga conversa com a família sobre a história escolar. Depois observa como a criança lê, escreve, calcula e resolve desafios, com jogos e atividades."),
+         ("Acompanhamento", "A psicopedagoga explica os próximos passos e monta estratégias de estudo com a família e a escola."),
+     ],
+     "faq": [
+         ("Psicopedagogia é reforço escolar?", "Não. O reforço revisa a matéria da escola. A psicopedagogia busca entender como a criança aprende e o que está dificultando, para trabalhar a partir daí."),
+         ("O que levar na primeira consulta?", "Se tiver, leve cadernos, provas, boletins e relatórios da escola. Eles ajudam a entender a dificuldade."),
+     ],
+     "equipe": [RENATA],
+     },
     {"slug": "nutricao-infantil", "nome": "Nutrição infantil", "servico_msg": "nutrição",
      "h1": "Nutrição infantil em João Pessoa",
      "sub": "Cuida da alimentação da criança: seletividade alimentar, peso, alergias e intolerâncias, introdução alimentar do bebê e refeições mais tranquilas em casa.",
-     "description": "Nutrição infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "description": "Nutrição infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     # --- LP completa (rascunho; revisar com profissional da área) ---
+     "sinais": [
+         "Come poucos alimentos e recusa quase tudo que é novo",
+         "Rejeita alimentos pela textura, cor ou cheiro",
+         "As refeições viraram briga, choro ou só acontecem com tela",
+         "Ganho de peso abaixo ou acima do esperado para a idade",
+         "Alergia ou intolerância alimentar que exige mudar o cardápio",
+         "Dúvidas na introdução alimentar do bebê",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte como está a alimentação da criança. A equipe tira suas dúvidas e marca o melhor horário."),
+         ("Avaliação", "A conversa com a família passa pela rotina, pelas refeições e pela história de saúde. Depois vem a avaliação do crescimento e da alimentação."),
+         ("Acompanhamento", "A família recebe um plano possível para a rotina da casa, com ajustes ao longo das consultas."),
+     ],
+     "faq": [
+         ("Meu filho só come as mesmas coisas. É frescura?", "Nem sempre. A recusa pode ter relação com textura, cheiro, rotina ou alguma dificuldade para mastigar. A avaliação ajuda a entender o motivo."),
+         ("A criança vai ter que fazer dieta?", "O foco é ajustar a alimentação da criança e da casa aos poucos, conforme a idade e a necessidade dela."),
+     ],
+     # Quem atende: a clínica ainda não informou o nome (sem nome, a seção não aparece).
+     "equipe": [{"cargo": "Nutrição", "nome": None, "registro": None}],
+     },
     {"slug": "consulta-medica", "nome": "Consulta médica", "servico_msg": "consulta médica",
-     "h1": "Consulta médica na Clínica Guadalupe",
-     "sub": "Atendimento médico com hora marcada. Pergunte pelo WhatsApp qual especialidade está disponível.",
-     "description": "Consulta médica na Clínica Guadalupe. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
-    {"slug": "praticas-integrativas", "nome": "Práticas integrativas", "servico_msg": "práticas integrativas",
-     "h1": "Práticas integrativas em João Pessoa",
-     "sub": "Abordagens complementares em saúde, usadas junto com o acompanhamento da criança e indicadas conforme a avaliação. Pergunte pelo WhatsApp quais práticas estão disponíveis.",
-     "description": "Práticas integrativas em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp."},
+     "h1": "Consulta médica em João Pessoa",
+     "sub": "Clínico geral e psiquiatra com hora marcada, no Jardim Oceania. O clínico geral atende de crianças a adultos.",
+     "description": "Consulta com clínico geral e psiquiatra em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
+     "acao": "Agendar consulta", "titulo_form": "Agende a consulta",
+     "nota_sinais": "Situações em que vale marcar uma consulta:",
+     "selos": ["Convênio e particular", "Sem encaminhamento médico", "Estacionamento acessível", "Com hora marcada"],
+     # --- LP completa (rascunho; revisar com os médicos) ---
+     "sinais": [
+         "Clínico geral: check-up, exames de rotina e acompanhamento da saúde",
+         "Clínico geral: sintomas que persistem ou que você não sabe a quem levar",
+         "Clínico geral: acompanhamento de pressão alta, diabetes e outras condições crônicas",
+         "Psiquiatra: ansiedade, tristeza ou irritação que atrapalham a rotina",
+         "Psiquiatra: dificuldade para dormir, se concentrar ou dar conta do dia a dia",
+         "Psiquiatra: avaliação ou acompanhamento de tratamento com medicação",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Diga se procura o clínico geral ou o psiquiatra. A equipe informa os horários disponíveis."),
+         ("Consulta", "O médico ouve a sua história, examina e pede exames quando necessário."),
+         ("Próximos passos", "O médico explica a conduta e combina o retorno. Se for o caso, orienta sobre outras áreas da clínica."),
+     ],
+     "faq": [
+         ("Clínico geral ou psiquiatra: qual escolher?", "Para sintomas físicos, check-up ou quando há dúvida, comece pelo clínico geral. Para questões de saúde mental, você pode marcar direto com o psiquiatra."),
+         ("Atende emergência?", "Não. O atendimento é com hora marcada. Em caso de emergência, ligue 192 (SAMU) ou procure um pronto-socorro."),
+         ("Atende qual idade?", "O clínico geral atende de crianças a adultos. Para o psiquiatra, confirme a idade pelo WhatsApp."),
+     ],
+     "equipe": [LUIZ, EMERSON],
+     },
 ]
+SERVICOS = [s for s in TODOS_SERVICOS if s.get("ativo", True)]
 
 # Selos da abertura das LPs completas.
 SELOS = ["Convênio e particular", "Sem encaminhamento médico", "Estacionamento acessível", "Todas as idades"]
 
 # "Por que a Guadalupe" (igual em todas as LPs completas).
 DIFERENCIAIS = [
-    ("Várias áreas em um só lugar", "Psicologia, fonoaudiologia, terapia ocupacional, fisioterapia e outras áreas. Quando a criança precisa de mais de uma, os profissionais conversam entre si."),
+    ("Várias áreas em um só lugar", "Psicologia, fonoaudiologia, terapia ocupacional, psicopedagogia e outras áreas. Quando a criança precisa de mais de uma, os profissionais conversam entre si."),
     ("Espaço pensado para crianças", "Salas com balanços, rede, parede de escalada e materiais para o atendimento com brincadeiras."),
     ("A família junto no cuidado", "Escuta e orientação aos pais e responsáveis em todas as etapas."),
 ]
@@ -225,4 +298,7 @@ MSG_HOME = ("Olá! Tudo bem? 😊\n"
             "os serviços oferecidos e receber mais informações sobre os atendimentos e agendamentos.")
 
 # Endereços antigos que devem redirecionar (mantendo o gclid). "" = página principal.
-REDIRECIONAMENTOS = {}
+REDIRECIONAMENTOS = {
+    "praticas-integrativas": "",  # a clínica não oferece
+    **{s["slug"]: "" for s in TODOS_SERVICOS if not s.get("ativo", True)},
+}

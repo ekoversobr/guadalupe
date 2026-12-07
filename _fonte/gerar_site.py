@@ -21,7 +21,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
 from conteudo import (CLINICA as C, HOME, LP_PRINCIPAL as LP, ETAPAS, SERVICOS,  # noqa: E402
                       REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS,
-                      SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL)
+                      EQUIPE, SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL)
 
 E = html.escape
 
@@ -132,6 +132,7 @@ def topo(prefixo):
     </a>
     <nav class="menu" aria-label="Menu">
       <a href="{prefixo}#servicos">Serviços</a>
+      <a href="{prefixo}#equipe">Equipe</a>
       <a href="{prefixo}#espaco">Espaço</a>
       <a href="{prefixo}#onde-estamos">Onde estamos</a>
     </nav>
@@ -186,20 +187,34 @@ def escrever(caminho_rel, conteudo):
         f.write(conteudo)
 
 
+def cartao_equipe(m):
+    """Cartão de um profissional. Sem nome informado, mostra só o cargo."""
+    cargo = m["cargo"]
+    if m.get("nome") == C["rt_nome"]:
+        cargo += " · " + C["rt_rotulo"]
+    linhas = f'<p class="eq-cargo">{E(cargo)}</p>'
+    if m.get("nome"):
+        linhas = f'<p class="eq-nome">{E(m["nome"])}</p>' + linhas
+    if m.get("registro"):
+        linhas += f'<p class="eq-reg">{E(m["registro"])}</p>'
+    return f'      <div class="eq-card"><span class="eq-foto">{ICONE_PESSOA}</span><div>{linhas}</div></div>'
+
+
 def pagina_inicial():
     cards = "\n".join(
         f"""      <a class="card-trat" href="{s['slug']}/">
         <h3>{E(s['nome'])}</h3>
         <p>{E(s['sub'])}</p>
-        <span class="mais">Agendar avaliação →</span>
+        <span class="mais">{E(s.get("acao", "Agendar avaliação"))} →</span>
       </a>""" for s in SERVICOS)
     sobre = "\n".join(f"      <p>{E(p)}</p>" for p in HOME["sobre"])
     fotos = "\n".join(
         f'      <li><figure><img src="assets/{a}" alt="{E(alt)}" width="510" height="510" loading="lazy">'
         f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS)
     etapas = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in ETAPAS)
+    equipe = "\n".join(cartao_equipe(m) for m in EQUIPE)
     corpo = f"""{topo("")}<main>
-<section class="hero">
+<section class="hero hero-fachada">
   <div class="in hero-grade">
    <div>
     <p class="selo">{E(C["tipo"])} · {E(C["cidade"])}</p>
@@ -220,6 +235,14 @@ def pagina_inicial():
     <h2 id="serv-titulo">Serviços</h2>
     <div class="grade-cards">
 {cards}
+    </div>
+  </div>
+</section>
+<section class="secao" id="equipe" aria-labelledby="equipe-titulo">
+  <div class="in">
+    <h2 id="equipe-titulo">Nossa equipe</h2>
+    <div class="grade-eq">
+{equipe}
     </div>
   </div>
 </section>
@@ -298,29 +321,24 @@ def pagina_lp_completa(s):
     espaço, equipe, avaliações, perguntas, local e formulário no fim."""
     p = "../"
     servico = s["servico_msg"]
-    selos = "".join(f"<li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in SELOS)
+    selos = "".join(f"<li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in s.get("selos", SELOS))
     sinais = "\n".join(f"      <li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in s["sinais"])
     como = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in s["como"])
     difs = "\n".join(f'      <div class="dif"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in DIFERENCIAIS)
     fotos = "\n".join(
         f'      <li><figure><img src="{p}assets/{a}" alt="{E(alt)}" width="510" height="510" loading="lazy">'
         f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS[1:4])
-    perguntas = list(s.get("faq", [])) + FAQ_GERAL
+    proprias = list(s.get("faq", []))  # pergunta repetida no serviço substitui a geral
+    perguntas = proprias + [f for f in FAQ_GERAL if f[0] not in [q for q, _ in proprias]]
+    acao = s.get("acao", "Agendar avaliação")
     faq = "\n".join(f"      <details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in perguntas)
 
     equipe = ""
-    if s.get("equipe"):
-        cards = []
-        for m in s["equipe"]:
-            linhas = f'<p class="eq-cargo">{E(m["cargo"])}</p>'
-            if m.get("nome"):
-                linhas = f'<p class="eq-nome">{E(m["nome"])}</p>' + linhas
-            if m.get("registro"):
-                linhas += f'<p class="eq-reg">{E(m["registro"])}</p>'
-            cards.append(f'      <div class="eq-card"><span class="eq-foto">{ICONE_PESSOA}</span><div>{linhas}</div></div>')
-        cards.append(f'      <div class="eq-card eq-rt"><span class="eq-foto">{ICONE_PESSOA}</span><div>'
-                     f'<p class="eq-nome">{E(C["rt_nome"])}</p><p class="eq-cargo">{E(C["rt_rotulo"])} · {E(C["rt_cargo"])}</p>'
-                     f'<p class="eq-reg">{E(C["rt_registro"])}</p></div></div>')
+    if any(m.get("nome") for m in s.get("equipe", [])):  # sem nome informado, a seção não aparece
+        membros = list(s["equipe"])
+        if C["rt_nome"] not in [m.get("nome") for m in membros]:
+            membros.append({"nome": C["rt_nome"], "cargo": C["rt_cargo"], "registro": C["rt_registro"]})
+        cards = [cartao_equipe(m) for m in membros]
         equipe = f"""<section class="secao" aria-labelledby="eq-titulo">
   <div class="in">
     <h2 id="eq-titulo">Quem atende</h2>
@@ -368,14 +386,14 @@ def pagina_lp_completa(s):
     <p class="lp-local">{ICONE_PIN}<span>{E(C["bairro_curto"])}, {E(C["cidade"])} · {E(C["horario_curto"])}</span></p>
     <h1>{E(s["h1"])}</h1>
     <p class="lp-lead">{E(s["sub"])}</p>
-    <a class="btn btn-wa btn-hero" href="#agendar">{icone_wa(p, 22)}<span>Agendar avaliação</span></a>
+    <a class="btn btn-wa btn-hero" href="#agendar">{icone_wa(p, 22)}<span>{E(acao)}</span></a>
     <ul class="selos">{selos}</ul>
   </div>
 </section>
 <section class="secao destaque" aria-labelledby="sinais-titulo">
   <div class="in">
     <h2 id="sinais-titulo">Quando procurar</h2>
-    <p class="nota">Alguns sinais de que vale conversar com uma profissional:</p>
+    <p class="nota">{E(s.get("nota_sinais", "Alguns sinais de que vale conversar com um profissional:"))}</p>
     <ul class="sinais">
 {sinais}
     </ul>
@@ -422,7 +440,7 @@ def pagina_lp_completa(s):
 </section>
 <section class="lp-final" id="agendar" aria-labelledby="ag-titulo">
   <div class="lp-card">
-    <h2 id="ag-titulo">Agende a avaliação</h2>
+    <h2 id="ag-titulo">{E(s.get("titulo_form", "Agende a avaliação"))}</h2>
     <p class="lp-sub">Informe seu nome e o WhatsApp abre com a mensagem pronta para enviar.</p>
     {formulario_wa(p, s["slug"])}
     <p class="lp-nota">{E(C["horario_curto"])}</p>
