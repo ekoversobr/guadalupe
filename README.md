@@ -1,6 +1,6 @@
 # Clínica Guadalupe: site e mensuração
 
-Site estático da Clínica Guadalupe (Clínica de Desenvolvimento Infantil, João Pessoa - PB), publicado pelo GitHub Pages em https://ekoversobr.github.io/guadalupe/. Gerenciado pela Eko Digital.
+Site estático da Clínica Guadalupe (Clínica de Desenvolvimento Infantil, João Pessoa - PB), publicado pelo GitHub Pages em https://www.clinicaguadalupejpa.com.br/. Gerenciado pela Eko Digital.
 
 Mesmo motor do site da Eko Dental: site gerado por script, Google Tag Manager, conversão do Google Ads no clique do WhatsApp e código de atendimento ligado ao GCLID para conversões offline.
 

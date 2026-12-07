@@ -26,7 +26,7 @@ CLINICA = {
     # Horários para o Google (schema.org). Ex.:
     # [{"dias": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "abre": "08:00", "fecha": "19:00"}]
     "horarios": [{"dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "08:00", "fecha": "19:00"}],
-    "url_base": "https://ekoversobr.github.io/guadalupe/",
+    "url_base": "https://www.clinicaguadalupejpa.com.br/",
     "gtm": "GTM-TLVG8JJH",                # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
     "logo": "logo-guadalupe.png",  # logo completo (LPs e compartilhamento)
     "icone": "icone-guadalupe.png",  # só os quadrados (topo e ícone da aba)
