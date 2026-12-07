@@ -240,11 +240,11 @@ TODOS_SERVICOS = [
      },
     {"slug": "consulta-medica", "nome": "Consulta médica", "servico_msg": "consulta médica",
      "h1": "Consulta médica em João Pessoa",
-     "sub": "Clínico geral e psiquiatra com hora marcada, no Jardim Oceania. O clínico geral atende de crianças a adultos.",
+     "sub": "Clínico geral e psiquiatra com hora marcada, no Jardim Oceania. Os dois atendem crianças e adultos.",
      "description": "Consulta com clínico geral e psiquiatra em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
      "acao": "Agendar consulta", "titulo_form": "Agende a consulta",
      "nota_sinais": "Situações em que vale marcar uma consulta:",
-     "selos": ["Convênio e particular", "Sem encaminhamento médico", "Estacionamento acessível", "Com hora marcada"],
+     "selos": ["Atendimento particular", "Sem encaminhamento médico", "Estacionamento acessível", "Com hora marcada"],
      # --- LP completa (rascunho; revisar com os médicos) ---
      "sinais": [
          "Clínico geral: check-up, exames de rotina e acompanhamento da saúde",
@@ -262,7 +262,7 @@ TODOS_SERVICOS = [
      "faq": [
          ("Clínico geral ou psiquiatra: qual escolher?", "Para sintomas físicos, check-up ou quando há dúvida, comece pelo clínico geral. Para questões de saúde mental, você pode marcar direto com o psiquiatra."),
          ("Atende emergência?", "Não. O atendimento é com hora marcada. Em caso de emergência, ligue 192 (SAMU) ou procure um pronto-socorro."),
-         ("Atende qual idade?", "O clínico geral atende de crianças a adultos. Para o psiquiatra, confirme a idade pelo WhatsApp."),
+         ("Atende qual idade?", "O clínico geral e o psiquiatra atendem crianças e adultos."),
      ],
      "equipe": [LUIZ, EMERSON],
      },
@@ -270,7 +270,7 @@ TODOS_SERVICOS = [
 SERVICOS = [s for s in TODOS_SERVICOS if s.get("ativo", True)]
 
 # Selos da abertura das LPs completas.
-SELOS = ["Convênio e particular", "Sem encaminhamento médico", "Estacionamento acessível", "Todas as idades"]
+SELOS = ["Atendimento particular", "Sem encaminhamento médico", "Estacionamento acessível", "Todas as idades"]
 
 # "Por que a Guadalupe" (igual em todas as LPs completas).
 DIFERENCIAIS = [
@@ -283,7 +283,7 @@ DIFERENCIAIS = [
 FAQ_GERAL = [
     ("Atende qual idade?", "Todas as idades, com foco no atendimento de crianças."),
     ("Preciso de encaminhamento médico?", "Não. Você pode agendar direto pelo WhatsApp."),
-    ("Atende convênio?", "Atendemos particular e convênios. Pergunte pelo WhatsApp se o seu plano é aceito."),
+    ("Atende plano de saúde?", "Não. O atendimento é somente particular."),
     ("Tem estacionamento?", "Sim, estacionamento na frente da clínica, com acesso para pessoas com deficiência ou mobilidade reduzida."),
 ]
 
