@@ -21,7 +21,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
 from conteudo import (CLINICA as C, HOME, LP_PRINCIPAL as LP, ETAPAS, SERVICOS,  # noqa: E402
                       REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS,
-                      EQUIPE, SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL)
+                      EQUIPE, SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL,
+                      LINKS as L, MSG_INSTAGRAM, SERVICOS_LINKS)
 
 E = html.escape
 
@@ -81,7 +82,7 @@ def rt_linha():
     return f'{C["rt_rotulo"]}: {C["rt_nome"]}, {C["rt_cargo"].lower()}, {C["rt_registro"]}'
 
 
-def cabeca(titulo, descricao, caminho, prefixo, jsonld=None, classe_body=""):
+def cabeca(titulo, descricao, caminho, prefixo, jsonld=None, classe_body="", noindex=False):
     canonical = C["url_base"] + caminho
     ld = ""
     if jsonld:
@@ -102,7 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(descricao)}">
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#2a78a8">
+{'<meta name="robots" content="noindex">' + chr(10) if noindex else ""}<meta name="theme-color" content="#2a78a8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(descricao)}">
@@ -496,6 +497,107 @@ def pagina_lp(slug, h1, sub, description, selecionado=None):
     escrever(f"{slug}/index.html", pagina)
 
 
+# Ícones de linha (24x24, traço) usados na /links/.
+_ICONES = {
+    "pecas": '<path d="M4 4h6v2a2 2 0 1 0 4 0V4h6v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4v-6h2a2 2 0 1 0 0-4H4z"/>',
+    "coracao": '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>',
+    "fala": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+    "mao": '<path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4.5-2.5 7.5-6.5 7.5-2.5 0-4-1.2-5.3-3.2L3.6 14a1.5 1.5 0 0 1 2.6-1.5L8 15"/>',
+    "livro": '<path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5V20"/>',
+    "maca": '<path d="M12 7.5C10 6 5 6 5 11.5 5 16 8 20.5 10.5 20.5c.8 0 1-.4 1.5-.4s.7.4 1.5.4C16 20.5 19 16 19 11.5 19 6 14 6 12 7.5z"/><path d="M12 7.5c0-2 1-3.5 3-4"/>',
+    "mente": '<path d="M9 21v-3.5H7a2 2 0 0 1-2-2V13l-1.5-.8L5 9.5C5 5.9 7.9 3 11.5 3S18 5.9 18 9.5c0 2.2-1 4-2.5 5.2V21"/><path d="M10 9.5a1.8 1.8 0 0 1 3.5.5c0 1.2-1.7 1.4-1.7 2.6"/>',
+    "esteto": '<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+    "estrela": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    "site": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+    "rota": '<path d="M3 11l18-8-8 18-2-8z"/>',
+    "tel": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    "seta": '<path d="m9 6 6 6-6 6"/>',
+    "pin": '<path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    "relogio": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "carro": '<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/>',
+}
+
+
+def ico(nome, tam=22):
+    return (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="{tam}" height="{tam}" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            f'{_ICONES[nome]}</svg>')
+
+
+def pagina_links():
+    """Link da bio do Instagram: WhatsApp em destaque, serviços com mensagem pronta, avaliações e site."""
+    p = "../"
+    servicos = "\n".join(
+        f"""      <a class="lk-serv" href="{link_wa(f'Olá! Vim pelo Instagram da {C["nome"]} e gostaria de agendar {s["pedido"]}.')}" target="_blank" rel="noopener" data-wa data-servico="links: {E(s['nome'].lower())}">
+        <span class="lk-ico c-{s['cor']}">{ico(s['icone'])}</span>
+        <strong>{E(s['nome'])}</strong>
+        <small>{E(s['sub'])}</small>
+        <span class="lk-seta">{ico('seta', 18)}</span>
+      </a>""" for s in SERVICOS_LINKS)
+    recesso = ""
+    if L.get("recesso_texto"):
+        recesso = f'  <p class="lk-recesso" data-ate="{L["recesso_ate"]}">{E(L["recesso_texto"])}</p>\n'
+    perfil = GOOGLE_PERFIL or L["avaliacoes_url"]
+    corpo = f"""<main class="lk">
+  <header class="lk-topo">
+    <img class="lk-logo" src="{p}assets/{C["logo"]}" alt="{E(C["nome"])}" width="96" height="90">
+    <h1>{E(C["nome"])}</h1>
+    <p class="lk-chamada">{E(L["chamada"])}</p>
+    <p class="lk-end">{ico('pin', 16)}<span>{E(C["rua"])} · {E(C["bairro"])}</span></p>
+    <ul class="lk-chips">
+      <li id="lk-status" class="lk-status" data-recesso="{','.join(L.get('recesso_dias', []))}" hidden></li>
+      <li>{ico('relogio', 15)}<span>Seg–Sex 8h–19h</span></li>
+      <li>{ico('carro', 15)}<span>{E(L["extra"])}</span></li>
+    </ul>
+  </header>
+
+  <section class="lk-principal" aria-label="Contato">
+    <a class="lk-wa" href="{link_wa(MSG_INSTAGRAM)}" target="_blank" rel="noopener" data-wa data-servico="links: principal">
+      <span class="lk-wa-ico">{icone_wa(p, 26)}</span>
+      <span class="lk-wa-txt"><strong>Agendar pelo WhatsApp</strong><small>Recepção · {E(C["telefone_exibicao"])}</small></span>
+      <span class="lk-seta">{ico('seta', 20)}</span>
+    </a>
+    <div class="lk-duo">
+      <a class="lk-sec" href="{MAPA}" target="_blank" rel="noopener">{ico('rota', 18)}<span>Como chegar</span></a>
+      <a class="lk-sec" href="tel:+{C["whatsapp"]}">{ico('tel', 18)}<span>Ligar agora</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="lk-serv-titulo">
+    <h2 id="lk-serv-titulo" class="lk-rotulo">Escolha o atendimento</h2>
+    <div class="lk-grade">
+{servicos}
+    </div>
+  </section>
+
+  <section aria-labelledby="lk-mais-titulo">
+    <h2 id="lk-mais-titulo" class="lk-rotulo">Conheça mais</h2>
+    <a class="lk-linha lk-ouro" href="{perfil}" target="_blank" rel="noopener">
+      <span class="lk-ico c-amarelo">{ico('estrela')}</span>
+      <span class="lk-linha-txt"><strong>Avaliações no Google</strong><small>Veja o que as famílias dizem da clínica</small></span>
+      <span class="lk-seta">{ico('seta', 18)}</span>
+    </a>
+    <a class="lk-linha" href="{p}">
+      <span class="lk-ico c-azul">{ico('site')}</span>
+      <span class="lk-linha-txt"><strong>Ver site completo</strong><small>Serviços, equipe, fotos e localização</small></span>
+      <span class="lk-seta">{ico('seta', 18)}</span>
+    </a>
+  </section>
+
+{recesso}  <footer class="lk-rodape">
+    <p>{E(C["razao_social"])} · CNPJ {E(C["cnpj"])}</p>
+    <p>{E(rt_linha())} · <a href="{p}privacidade/">Privacidade</a></p>
+  </footer>
+</main>
+</body>
+</html>
+"""
+    pagina = cabeca(f'{C["nome"]} | Links',
+                    "Agende na Clínica Guadalupe, desenvolvimento infantil no Jardim Oceania, João Pessoa: WhatsApp, como chegar, serviços e avaliações.",
+                    "links/", p, jsonld_clinica(), "pagina-links", noindex=True) + corpo
+    escrever("links/index.html", pagina)
+
+
 def pagina_privacidade():
     p = "../"
     corpo = f"""{topo(p)}<main>
@@ -579,6 +681,7 @@ if __name__ == "__main__":
         else:
             pagina_lp(s["slug"], s["h1"], s["sub"], s["description"], selecionado=s["slug"])
     pagina_privacidade()
+    pagina_links()
     redirecionamentos()
     pagina_404()
     sitemap()

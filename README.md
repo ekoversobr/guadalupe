@@ -10,6 +10,7 @@ Mesmo motor do site da Eko Dental: site gerado por script, Google Tag Manager, c
 | `/` | Vitrine institucional |
 | `/avaliacao/` | Landing page principal de leads (URL final padrão das campanhas) |
 | `/<servico>/` | Uma landing page por serviço; também usadas como sitelinks |
+| `/links/` | Link da bio do Instagram (noindex, fora do sitemap). Textos em `LINKS` e `SERVICOS_LINKS` no conteudo.py |
 | `/privacidade/` | Política de privacidade (LGPD) |
 
 ## Status

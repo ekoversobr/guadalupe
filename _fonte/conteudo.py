@@ -302,3 +302,41 @@ REDIRECIONAMENTOS = {
     "praticas-integrativas": "",  # a clínica não oferece
     **{s["slug"]: "" for s in TODOS_SERVICOS if not s.get("ativo", True)},
 }
+
+# Página /links/ (link da bio do Instagram). Fica fora do sitemap e com noindex.
+LINKS = {
+    "chamada": "Desenvolvimento infantil em João Pessoa",
+    "extra": "Estacionamento acessível",
+    # Trocar pelo link exato do Perfil da Empresa no Google quando tiver (o mesmo de GOOGLE_PERFIL).
+    "avaliacoes_url": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Guadalupe+Jardim+Oceania+Jo%C3%A3o+Pessoa",
+    # Recesso: o aviso some sozinho depois de "recesso_ate" (AAAA-MM-DD). Deixe "" para não mostrar.
+    # Exemplo: "recesso_texto": "Recesso de fim de ano: fechada de 24/12/2026 a 1º/01/2027.",
+    #          "recesso_dias": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"], "recesso_ate": "2027-01-01",
+    "recesso_texto": "",
+    "recesso_dias": [],
+    "recesso_ate": "",
+}
+
+# Mensagem do botão principal (o site acrescenta o código de atendimento no fim).
+MSG_INSTAGRAM = "Olá! Vim pelo Instagram da Clínica Guadalupe e gostaria de agendar uma avaliação."
+
+# Cartões de serviço da /links/. "pedido" completa a frase "...gostaria de agendar <pedido>."
+# "icone" = desenho em gerar_site.py; "cor" = cor do quadradinho (cores do logo).
+SERVICOS_LINKS = [
+    {"nome": "Autismo e TDAH", "sub": "Avaliação com emissão de laudo", "icone": "pecas", "cor": "azul",
+     "pedido": "uma avaliação de autismo (TEA) ou TDAH"},
+    {"nome": "Psicologia infantil", "sub": "Emoções e comportamento", "icone": "coracao", "cor": "rosa",
+     "pedido": "uma avaliação de psicologia infantil"},
+    {"nome": "Fonoaudiologia", "sub": "Fala e linguagem", "icone": "fala", "cor": "verde",
+     "pedido": "uma avaliação de fonoaudiologia"},
+    {"nome": "Terapia ocupacional", "sub": "Autonomia e integração sensorial", "icone": "mao", "cor": "amarelo",
+     "pedido": "uma avaliação de terapia ocupacional"},
+    {"nome": "Psicopedagogia", "sub": "Leitura, escrita e escola", "icone": "livro", "cor": "lilas",
+     "pedido": "uma avaliação de psicopedagogia"},
+    {"nome": "Nutrição infantil", "sub": "Seletividade e alimentação", "icone": "maca", "cor": "verde",
+     "pedido": "uma avaliação de nutrição infantil"},
+    {"nome": "Psiquiatria", "sub": "Criança e adulto · Dr. Emerson", "icone": "mente", "cor": "lilas",
+     "pedido": "uma consulta com o psiquiatra"},
+    {"nome": "Clínico geral", "sub": "Saúde da família · Dr. Luiz Felipe", "icone": "esteto", "cor": "azul",
+     "pedido": "uma consulta com o clínico geral"},
+]

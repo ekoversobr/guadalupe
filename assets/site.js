@@ -168,4 +168,26 @@
     caixa.addEventListener("click", function (ev) { if (ev.target !== grande) fechar(); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !caixa.hidden) fechar(); });
   }
+  // Página /links/: selo "Aberto agora / Fechado" (seg a sex, 8h às 19h, horário de
+  // João Pessoa) e aviso de recesso que some sozinho depois da data.
+  var status = document.getElementById("lk-status");
+  if (status) {
+    try {
+      var partes = {};
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Fortaleza", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false
+      }).formatToParts(new Date()).forEach(function (p) { partes[p.type] = p.value; });
+      var hoje = partes.year + "-" + partes.month + "-" + partes.day;
+      var min = (parseInt(partes.hour, 10) % 24) * 60 + parseInt(partes.minute, 10);
+      var recesso = (status.getAttribute("data-recesso") || "").split(",");
+      var aberto = recesso.indexOf(hoje) === -1 &&
+        ["Mon", "Tue", "Wed", "Thu", "Fri"].indexOf(partes.weekday) !== -1 && min >= 480 && min < 1140;
+      status.textContent = aberto ? "Aberto agora" : "Fechado agora · deixe sua mensagem";
+      status.className = "lk-status " + (aberto ? "aberto" : "fechado");
+      status.hidden = false;
+      var aviso = document.querySelector(".lk-recesso");
+      if (aviso && hoje > aviso.getAttribute("data-ate")) aviso.hidden = true;
+    } catch (e) { /* navegador antigo: sem selo */ }
+  }
 })();
