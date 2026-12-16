@@ -191,3 +191,47 @@
     } catch (e) { /* navegador antigo: sem selo */ }
   }
 })();
+
+/* Menu no celular, topo com sombra ao rolar e revelar ao rolar. */
+(function () {
+  "use strict";
+  var raiz = document.documentElement;
+  var btn = document.querySelector(".menu-btn");
+  var menu = document.getElementById("menu-principal");
+  if (btn && menu) {
+    raiz.classList.add("menu-pronto");
+    btn.hidden = false;
+    var abrir = function (sim) {
+      menu.classList.toggle("aberto", sim);
+      btn.setAttribute("aria-expanded", String(sim));
+      btn.setAttribute("aria-label", sim ? "Fechar menu" : "Abrir menu");
+    };
+    btn.addEventListener("click", function () { abrir(btn.getAttribute("aria-expanded") !== "true"); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) abrir(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") abrir(false); });
+    document.addEventListener("pointerdown", function (e) { if (!e.target.closest(".topo")) abrir(false); });
+  }
+
+  var topo = document.querySelector(".topo");
+  if (topo) {
+    var marcar = function () { topo.classList.toggle("rolou", window.scrollY > 8); };
+    window.addEventListener("scroll", marcar, { passive: true });
+    marcar();
+  }
+
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var alvos = document.querySelectorAll(".revela, .etapas li, .eq-card, .aval, details, .secao h2, .galeria li, .foto-contato, .cartao-rt");
+  raiz.classList.add("js-revela");
+  var obs = new IntersectionObserver(function (itens) {
+    itens.forEach(function (it) {
+      if (it.isIntersecting) { it.target.classList.add("visivel"); obs.unobserve(it.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  alvos.forEach(function (el) {
+    el.classList.add("revela");
+    var irmaos = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty("--atraso", Math.min(irmaos, 5) * 0.07 + "s");
+    obs.observe(el);
+  });
+})();

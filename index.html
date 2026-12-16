@@ -23,9 +23,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=a23c7eba">
+<link rel="stylesheet" href="assets/site.css?v=190040a9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Clínica Guadalupe", "description": "Clínica de Desenvolvimento Infantil", "url": "https://www.clinicaguadalupejpa.com.br/", "image": "https://www.clinicaguadalupejpa.com.br/assets/logo-guadalupe.png", "telephone": "+5583998628610", "address": {"@type": "PostalAddress", "streetAddress": "Rua Antônio Justino de Andrade, 169", "addressLocality": "João Pessoa", "addressRegion": "PB", "postalCode": "58037-068", "addressCountry": "BR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "19:00"}]}</script>
-<script src="assets/site.js?v=2f844e17" defer></script>
+<script src="assets/site.js?v=5e8a2f2c" defer></script>
 </head>
 <body>
 <div class="faixa-cores" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -38,11 +38,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <img src="assets/icone-guadalupe.png" alt="" width="44" height="44">
       <span><strong>Clínica Guadalupe</strong><small>Clínica de Desenvolvimento Infantil</small></span>
     </a>
-    <nav class="menu" aria-label="Menu">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu" hidden>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu-principal" aria-label="Menu">
       <a href="#servicos">Serviços</a>
       <a href="#equipe">Equipe</a>
       <a href="#espaco">Espaço</a>
       <a href="#onde-estamos">Onde estamos</a>
+      <a class="btn btn-wa btn-sm menu-cta" href="https://wa.me/5583998628610?text=Ol%C3%A1%21%20Tudo%20bem%3F%20%F0%9F%98%8A%0AEstou%20entrando%20em%20contato%20com%20a%20Cl%C3%ADnica%20Guadalupe%20pelo%20site%20e%20gostaria%20de%20conhecer%20melhor%20os%20servi%C3%A7os%20oferecidos%20e%20receber%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20atendimentos%20e%20agendamentos." target="_blank" rel="noopener" data-wa data-servico="pagina principal"><img class="ico-wa" src="assets/whatsapp-glyph-white.svg" alt="" width="22" height="22"><span>Agendar</span></a>
     </nav>
   </div>
 </header>
@@ -60,42 +64,81 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg><span>Seg a sex, 8h às 19h</span></li>
     </ul>
    </div>
-   <div class="hero-foto"><img src="assets/fotos/atendimento-leitura.webp" alt="Profissional da Clínica Guadalupe em atividade de leitura com uma criança" width="510" height="510"></div>
+   <div class="hero-foto"><img src="assets/fotos/atendimento-leitura.webp" alt="Profissional da Clínica Guadalupe em atividade de leitura com uma criança" width="1200" height="900" fetchpriority="high"></div>
   </div>
 </section>
-<section class="secao" id="servicos" aria-labelledby="serv-titulo">
+<section class="secao" aria-labelledby="pq-titulo">
   <div class="in">
+    <p class="sobretitulo">Para quem é</p>
+    <h2 id="pq-titulo">Quando procurar a clínica</h2>
+    <div class="grade-pq">
+      <div class="pq revela"><h3>Fala e comunicação</h3><p>A criança demora a falar, troca sons ou tem dificuldade de se expressar.</p></div>
+      <div class="pq revela"><h3>Comportamento e emoções</h3><p>Birras intensas, medos, ansiedade ou dificuldade de se relacionar.</p></div>
+      <div class="pq revela"><h3>Escola e aprendizagem</h3><p>Dificuldade na leitura, na escrita, na matemática ou na atenção.</p></div>
+      <div class="pq revela"><h3>Autonomia e sentidos</h3><p>Dificuldade para comer, se vestir ou lidar com barulhos e texturas.</p></div>
+    </div>
+  </div>
+</section>
+<section class="secao destaque" id="servicos" aria-labelledby="serv-titulo">
+  <div class="in">
+    <p class="sobretitulo">Áreas de atendimento</p>
     <h2 id="serv-titulo">Serviços</h2>
     <div class="grade-cards">
-      <a class="card-trat" href="psicologia-infantil/">
+      <a class="card-trat cor-azul revela" href="avaliacao-desenvolvimento-infantil/">
+        <img class="card-foto" src="assets/fotos/servico-terapia-ocupacional.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
+        <h3>Avaliação do desenvolvimento e TEA</h3>
+        <p>Para a família que percebe atraso na fala, pouco contato visual, dificuldade de interação ou comportamentos repetitivos. Profissionais de áreas diferentes avaliam a criança juntos, com um olhar integrado.</p>
+        <span class="mais">Agendar avaliação →</span>
+        </span>
+      </a>
+      <a class="card-trat cor-rosa revela" href="psicologia-infantil/">
+        <img class="card-foto" src="assets/fotos/servico-psicologia.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
         <h3>Psicologia infantil</h3>
         <p>Cuida das emoções e do comportamento da criança: ansiedade, medos, birras intensas, agressividade, isolamento ou dificuldade de se relacionar. O atendimento usa brincadeiras e jogos, com orientação à família.</p>
         <span class="mais">Agendar avaliação →</span>
+        </span>
       </a>
-      <a class="card-trat" href="fonoaudiologia/">
+      <a class="card-trat cor-verde revela" href="fonoaudiologia/">
+        <img class="card-foto" src="assets/fotos/servico-fonoaudiologia.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
         <h3>Fonoaudiologia infantil</h3>
         <p>Para a criança que demora a falar, troca sons, gagueja ou tem dificuldade de se expressar e de entender. Também cuida da mastigação, da deglutição e da respiração.</p>
         <span class="mais">Agendar avaliação →</span>
+        </span>
       </a>
-      <a class="card-trat" href="terapia-ocupacional/">
+      <a class="card-trat cor-amarelo revela" href="terapia-ocupacional/">
+        <img class="card-foto" src="assets/fotos/sala-parede-escalada.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
         <h3>Terapia ocupacional</h3>
         <p>Ajuda a criança a ganhar autonomia no dia a dia (vestir-se, comer sozinha, segurar o lápis, brincar) e a lidar com sensibilidades a barulho, texturas e outros estímulos.</p>
         <span class="mais">Agendar avaliação →</span>
+        </span>
       </a>
-      <a class="card-trat" href="psicopedagogia/">
+      <a class="card-trat cor-lilas revela" href="psicopedagogia/">
+        <img class="card-foto" src="assets/fotos/servico-psicopedagogia.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
         <h3>Psicopedagogia</h3>
         <p>Para a criança com dificuldade na leitura, na escrita ou na matemática, ou com pouca atenção nos estudos. Identifica onde está a dificuldade e monta estratégias com a família e a escola.</p>
         <span class="mais">Agendar avaliação →</span>
+        </span>
       </a>
-      <a class="card-trat" href="nutricao-infantil/">
+      <a class="card-trat cor-verde revela" href="nutricao-infantil/">
+        <img class="card-foto" src="assets/fotos/servico-nutricao.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
         <h3>Nutrição infantil</h3>
         <p>Cuida da alimentação da criança: seletividade alimentar, peso, alergias e intolerâncias, introdução alimentar do bebê e refeições mais tranquilas em casa.</p>
         <span class="mais">Agendar avaliação →</span>
+        </span>
       </a>
-      <a class="card-trat" href="consulta-medica/">
+      <a class="card-trat cor-azul revela" href="consulta-medica/">
+        <img class="card-foto" src="assets/fotos/consultorio.webp" alt="" width="400" height="300" loading="lazy">
+        <span class="card-corpo">
         <h3>Consulta médica</h3>
         <p>Clínico geral e psiquiatra com hora marcada, no Jardim Oceania. Os dois atendem crianças e adultos.</p>
         <span class="mais">Agendar consulta →</span>
+        </span>
       </a>
     </div>
   </div>
@@ -117,15 +160,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="in">
     <h2 id="espaco-titulo">Nosso espaço</h2>
     <ul class="galeria">
-      <li><figure><img src="assets/fotos/fachada.webp" alt="Fachada da Clínica Guadalupe com estacionamento e vagas acessíveis" width="510" height="510" loading="lazy"><figcaption>Fachada</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/atendimento-letras.webp" alt="Profissional e criança em atividade com letras na mesa" width="510" height="510" loading="lazy"><figcaption>Atividade com letras</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/recepcao.webp" alt="Recepção da Clínica Guadalupe" width="510" height="510" loading="lazy"><figcaption>Recepção</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/atendimento-parede-escalada.webp" alt="Profissional e criança comemorando junto à parede de escalada" width="510" height="510" loading="lazy"><figcaption>Atendimento na sala de escalada</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/sala-atendimento-infantil.webp" alt="Sala de atendimento com armários coloridos e brinquedos" width="510" height="510" loading="lazy"><figcaption>Sala de atendimento</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/sala-parede-escalada.webp" alt="Sala com parede de escalada e mesa infantil" width="510" height="510" loading="lazy"><figcaption>Sala com parede de escalada</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/atendimento-mesa.webp" alt="Profissional acompanhando uma criança em atividade na mesa" width="510" height="510" loading="lazy"><figcaption>Atividade na mesa</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/sala-integracao-sensorial.webp" alt="Sala com balanço, rede e escada suspensos" width="510" height="510" loading="lazy"><figcaption>Sala com balanços e escada</figcaption></figure></li>
-      <li><figure><img src="assets/fotos/consultorio.webp" alt="Consultório com mesa, cadeiras e estante" width="510" height="510" loading="lazy"><figcaption>Consultório</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/fachada.webp" alt="Fachada da Clínica Guadalupe com estacionamento e vagas acessíveis" width="600" height="600" loading="lazy"><figcaption>Fachada</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/atendimento-letras.webp" alt="Profissional e criança em atividade com letras na mesa" width="600" height="600" loading="lazy"><figcaption>Atividade com letras</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/recepcao.webp" alt="Recepção da Clínica Guadalupe" width="600" height="600" loading="lazy"><figcaption>Recepção</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/atendimento-parede-escalada.webp" alt="Profissional e criança comemorando junto à parede de escalada" width="600" height="600" loading="lazy"><figcaption>Atendimento na sala de escalada</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/sala-atendimento-infantil.webp" alt="Sala de atendimento com armários coloridos e brinquedos" width="600" height="600" loading="lazy"><figcaption>Sala de atendimento</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/sala-parede-escalada.webp" alt="Sala com parede de escalada e mesa infantil" width="600" height="600" loading="lazy"><figcaption>Sala com parede de escalada</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/atendimento-mesa.webp" alt="Profissional acompanhando uma criança em atividade na mesa" width="600" height="600" loading="lazy"><figcaption>Atividade na mesa</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/sala-integracao-sensorial.webp" alt="Sala com balanço, rede e escada suspensos" width="600" height="600" loading="lazy"><figcaption>Sala com balanços e escada</figcaption></figure></li>
+      <li class="revela"><figure><img src="assets/fotos/consultorio.webp" alt="Consultório com mesa, cadeiras e estante" width="600" height="600" loading="lazy"><figcaption>Consultório</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -146,6 +189,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </ol>
   </div>
 </section>
+<section class="secao destaque" aria-labelledby="faq-home-titulo">
+  <div class="in estreito">
+    <h2 id="faq-home-titulo">Perguntas frequentes</h2>
+      <details><summary>Atende qual idade?</summary><p>Todas as idades, com foco no atendimento de crianças.</p></details>
+      <details><summary>Preciso de encaminhamento médico?</summary><p>Não. Você pode agendar direto pelo WhatsApp.</p></details>
+      <details><summary>Atende plano de saúde?</summary><p>Não. O atendimento é somente particular.</p></details>
+      <details><summary>Tem estacionamento?</summary><p>Sim, estacionamento na frente da clínica, com acesso para pessoas com deficiência ou mobilidade reduzida.</p></details>
+  </div>
+</section>
 <section class="secao local" id="onde-estamos" aria-labelledby="onde-titulo">
   <div class="in grade-2">
     <div>
@@ -155,10 +207,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="acoes"><a class="btn btn-wa" href="https://wa.me/5583998628610?text=Ol%C3%A1%21%20Tudo%20bem%3F%20%F0%9F%98%8A%0AEstou%20entrando%20em%20contato%20com%20a%20Cl%C3%ADnica%20Guadalupe%20pelo%20site%20e%20gostaria%20de%20conhecer%20melhor%20os%20servi%C3%A7os%20oferecidos%20e%20receber%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20atendimentos%20e%20agendamentos." target="_blank" rel="noopener" data-wa data-servico="pagina principal"><img class="ico-wa" src="assets/whatsapp-glyph-white.svg" alt="" width="22" height="22"><span>Agendar pelo WhatsApp</span></a>
         <a class="btn btn-claro" href="https://www.google.com/maps/search/?api=1&query=Rua%20Ant%C3%B4nio%20Justino%20de%20Andrade%2C%20169%2C%20Jardim%20Oceania%2C%20Jo%C3%A3o%20Pessoa%20-%20PB%2C%20CEP%2058037-068" target="_blank" rel="noopener">Ver no mapa</a></p>
     </div>
+    <div class="local-lado">
+    <img class="foto-contato" src="assets/fotos/fachada-hd.webp" alt="Fachada da Clínica Guadalupe, com estacionamento e vagas acessíveis" width="1600" height="1200" loading="lazy">
     <div class="cartao-rt">
       <p class="rotulo">Responsável técnica</p>
       <p class="rt-nome">Ingrid Ourem</p>
       <p>Psicóloga · CRP 13/7542</p>
+    </div>
     </div>
   </div>
 </section>

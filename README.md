@@ -46,3 +46,8 @@ Ao trocar de domínio, mude `url_base` em `_fonte/conteudo.py` e gere de novo.
 - Não pedir dados de saúde nem dados da criança em formulários ou URLs, nem enviá-los a ferramentas de anúncio ou analytics.
 - Google Ads: saúde é categoria restrita para anúncios personalizados. Não usar listas de remarketing nem segmentos baseados em condição de saúde.
 - Textos técnicos sobre os serviços passam pela revisão de profissional da área e aprovação da Direção Geral antes de publicar (regras 95 e 102).
+
+## Cloudflare (desde 2026-12-16)
+- `python3 _fonte/gerar_site.py` gera as páginas na raiz e monta `dist/` (só o que vai ao ar, sem `_fonte`).
+- `npx wrangler deploy` publica `dist/` no Worker `guadalupe` (https://guadalupe.ekoversobr.workers.dev).
+- Enquanto o domínio não passar para o Cloudflare, o GitHub Pages (raiz + CNAME) continua servindo `www.clinicaguadalupejpa.com.br`.

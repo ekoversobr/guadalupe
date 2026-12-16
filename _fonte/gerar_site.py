@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
 from conteudo import (CLINICA as C, HOME, LP_PRINCIPAL as LP, ETAPAS, SERVICOS,  # noqa: E402
                       REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS,
                       EQUIPE, SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL,
-                      LINKS as L, MSG_INSTAGRAM, SERVICOS_LINKS)
+                      LINKS as L, MSG_INSTAGRAM, SERVICOS_LINKS,
+                      FOTO_CONTATO, PARA_QUEM)
 
 E = html.escape
 
@@ -38,7 +39,8 @@ def conferir():
         for k in ("slug", "nome", "servico_msg", "h1", "sub", "description"):
             if not s.get(k):
                 faltando.append(f"SERVICOS[{s.get('slug', '?')}]['{k}']")
-    for arq in [C.get("logo"), C.get("icone"), FOTO_TOPO[0]] + [f[0] for f in FOTOS]:
+    for arq in ([C.get("logo"), C.get("icone"), FOTO_TOPO[0], FOTO_CONTATO[0]] + [f[0] for f in FOTOS]
+                + [s["foto"][0] for s in SERVICOS if s.get("foto")]):
         if arq and not os.path.exists(os.path.join(RAIZ, "assets", arq)):
             faltando.append(f"arquivo assets/{arq}")
     if faltando:
@@ -131,11 +133,15 @@ def topo(prefixo):
       <img src="{prefixo}assets/{C["icone"]}" alt="" width="44" height="44">
       <span><strong>{E(C["nome"])}</strong><small>{E(C["tipo"])}</small></span>
     </a>
-    <nav class="menu" aria-label="Menu">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu" hidden>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu-principal" aria-label="Menu">
       <a href="{prefixo}#servicos">Serviços</a>
       <a href="{prefixo}#equipe">Equipe</a>
       <a href="{prefixo}#espaco">Espaço</a>
       <a href="{prefixo}#onde-estamos">Onde estamos</a>
+      {botao_wa("Agendar", "btn btn-wa btn-sm menu-cta", prefixo)}
     </nav>
   </div>
 </header>
@@ -206,14 +212,20 @@ def cartao_equipe(m, p=""):
 
 def pagina_inicial():
     cards = "\n".join(
-        f"""      <a class="card-trat" href="{s['slug']}/">
+        f"""      <a class="card-trat cor-{s.get('cor', 'azul')} revela" href="{s['slug']}/">
+        {f'<img class="card-foto" src="assets/{s["foto"][0]}" alt="" width="400" height="300" loading="lazy">' if s.get("foto") else ""}
+        <span class="card-corpo">
         <h3>{E(s['nome'])}</h3>
         <p>{E(s['sub'])}</p>
         <span class="mais">{E(s.get("acao", "Agendar avaliação"))} →</span>
+        </span>
       </a>""" for s in SERVICOS)
+    para_quem = "\n".join(
+        f'      <div class="pq revela"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in PARA_QUEM)
+    faq_home = "\n".join(f"      <details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in FAQ_GERAL)
     sobre = "\n".join(f"      <p>{E(p)}</p>" for p in HOME["sobre"])
     fotos = "\n".join(
-        f'      <li><figure><img src="assets/{a}" alt="{E(alt)}" width="510" height="510" loading="lazy">'
+        f'      <li class="revela"><figure><img src="assets/{a}" alt="{E(alt)}" width="600" height="600" loading="lazy">'
         f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS)
     etapas = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in ETAPAS)
     equipe = "\n".join(cartao_equipe(m) for m in EQUIPE)
@@ -231,11 +243,21 @@ def pagina_inicial():
       <li>{ICONE_RELOGIO}<span>{E(C["horario_curto"])}</span></li>
     </ul>
    </div>
-   <div class="hero-foto"><img src="assets/{FOTO_TOPO[0]}" alt="{E(FOTO_TOPO[1])}" width="510" height="510"></div>
+   <div class="hero-foto"><img src="assets/{FOTO_TOPO[0]}" alt="{E(FOTO_TOPO[1])}" width="1200" height="900" fetchpriority="high"></div>
   </div>
 </section>
-<section class="secao" id="servicos" aria-labelledby="serv-titulo">
+<section class="secao" aria-labelledby="pq-titulo">
   <div class="in">
+    <p class="sobretitulo">Para quem é</p>
+    <h2 id="pq-titulo">Quando procurar a clínica</h2>
+    <div class="grade-pq">
+{para_quem}
+    </div>
+  </div>
+</section>
+<section class="secao destaque" id="servicos" aria-labelledby="serv-titulo">
+  <div class="in">
+    <p class="sobretitulo">Áreas de atendimento</p>
     <h2 id="serv-titulo">Serviços</h2>
     <div class="grade-cards">
 {cards}
@@ -272,6 +294,12 @@ def pagina_inicial():
     </ol>
   </div>
 </section>
+<section class="secao destaque" aria-labelledby="faq-home-titulo">
+  <div class="in estreito">
+    <h2 id="faq-home-titulo">Perguntas frequentes</h2>
+{faq_home}
+  </div>
+</section>
 <section class="secao local" id="onde-estamos" aria-labelledby="onde-titulo">
   <div class="in grade-2">
     <div>
@@ -281,10 +309,13 @@ def pagina_inicial():
       <p class="acoes">{botao_wa("Agendar pelo WhatsApp")}
         <a class="btn btn-claro" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
     </div>
+    <div class="local-lado">
+    <img class="foto-contato" src="assets/{FOTO_CONTATO[0]}" alt="{E(FOTO_CONTATO[1])}" width="1600" height="1200" loading="lazy">
     <div class="cartao-rt">
       <p class="rotulo">{E(C["rt_rotulo"])}</p>
       <p class="rt-nome">{E(C["rt_nome"])}</p>
       <p>{E(C["rt_cargo"])} · {E(C["rt_registro"])}</p>
+    </div>
     </div>
   </div>
 </section>
@@ -320,18 +351,38 @@ def formulario_wa(p, selecionado):
     <a id="wa-envio" class="oculto" href="https://wa.me/{C["whatsapp"]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">WhatsApp</a>"""
 
 
+def _galeria_servico(s):
+    """Três fotos do espaço, diferentes de um serviço para outro."""
+    i = [x["slug"] for x in SERVICOS].index(s["slug"]) if s in SERVICOS else 0
+    outras = [f for f in FOTOS if not s.get("foto") or f[0] != s["foto"][0]]
+    return [outras[(i * 2 + k) % len(outras)] for k in range(3)]
+
+
+def _fundo_hero(s, p):
+    foto = (s.get("foto") or ("fotos/fachada.webp",))[0]
+    return f' style="--foto-hero: url(\'{p}assets/{foto}\')"'
+
+
+def _foto_hero(s, p):
+    if not s.get("foto"):
+        return ""
+    a, alt = s["foto"]
+    return (f'<figure class="lp-hero-foto"><img src="{p}assets/{a}" alt="{E(alt)}" width="900" height="1200" '
+            f'fetchpriority="high"></figure>')
+
+
 def pagina_lp_completa(s):
     """LP longa: abertura com fachada ao fundo, sinais, como funciona, diferenciais,
     espaço, equipe, avaliações, perguntas, local e formulário no fim."""
     p = "../"
     servico = s["servico_msg"]
     selos = "".join(f"<li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in s.get("selos", SELOS))
-    sinais = "\n".join(f"      <li>{ICONE_CHECK}<span>{E(x)}</span></li>" for x in s["sinais"])
+    sinais = "\n".join(f"      <li class=\"revela\">{ICONE_CHECK}<span>{E(x)}</span></li>" for x in s["sinais"])
     como = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in s["como"])
-    difs = "\n".join(f'      <div class="dif"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in DIFERENCIAIS)
+    difs = "\n".join(f'      <div class="dif revela"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in DIFERENCIAIS)
     fotos = "\n".join(
         f'      <li><figure><img src="{p}assets/{a}" alt="{E(alt)}" width="510" height="510" loading="lazy">'
-        f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS[1:4])
+        f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in _galeria_servico(s))
     proprias = list(s.get("faq", []))  # pergunta repetida no serviço substitui a geral
     perguntas = proprias + [f for f in FAQ_GERAL if f[0] not in [q for q, _ in proprias]]
     acao = s.get("acao", "Agendar avaliação")
@@ -385,13 +436,16 @@ def pagina_lp_completa(s):
   </div>
 </header>
 <main>
-<section class="lp-hero">
-  <div class="in">
+<section class="lp-hero cor-{s.get("cor", "azul")}"{_fundo_hero(s, p)}>
+  <div class="in lp-hero-grade">
+   <div>
     <p class="lp-local">{ICONE_PIN}<span>{E(C["bairro_curto"])}, {E(C["cidade"])} · {E(C["horario_curto"])}</span></p>
     <h1>{E(s["h1"])}</h1>
     <p class="lp-lead">{E(s["sub"])}</p>
     <a class="btn btn-wa btn-hero" href="#agendar">{icone_wa(p, 22)}<span>{E(acao)}</span></a>
     <ul class="selos">{selos}</ul>
+   </div>
+   {_foto_hero(s, p)}
   </div>
 </section>
 <section class="secao destaque" aria-labelledby="sinais-titulo">
@@ -669,6 +723,26 @@ def sitemap():
     escrever("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {C['url_base']}sitemap.xml\n")
 
 
+def montar_dist():
+    """Copia o site pronto para dist/ (o que vai para o Cloudflare Pages), sem _fonte, .git e README."""
+    import shutil
+    dist = os.path.join(RAIZ, "dist")
+    shutil.rmtree(dist, ignore_errors=True)
+    os.makedirs(dist, exist_ok=True)
+    fora = {"_fonte", ".git", "dist", "README.md", "CNAME", ".gitignore", "node_modules", ".wrangler", "wrangler.jsonc", "package.json", "package-lock.json"}
+    for nome in os.listdir(RAIZ):
+        if nome in fora or nome.startswith("."):
+            continue
+        origem = os.path.join(RAIZ, nome)
+        if os.path.isdir(origem):
+            shutil.copytree(origem, os.path.join(dist, nome), ignore=shutil.ignore_patterns("__pycache__"), dirs_exist_ok=True)
+        else:
+            shutil.copy2(origem, dist)
+    with open(os.path.join(dist, "_headers"), "w", encoding="utf-8") as f:
+        f.write("/assets/fotos/*\n  Cache-Control: public, max-age=2592000\n"
+                "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
+
+
 if __name__ == "__main__":
     conferir()
     ATUALIZACAO = C["privacidade_data"]
@@ -688,4 +762,5 @@ if __name__ == "__main__":
     redirecionamentos()
     pagina_404()
     sitemap()
-    print("Site gerado.")
+    montar_dist()
+    print("Site gerado (publicar: npx wrangler deploy).")

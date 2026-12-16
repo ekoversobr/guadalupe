@@ -70,6 +70,17 @@ FOTOS = [
     ("fotos/consultorio.webp", "Consultório com mesa, cadeiras e estante", "Consultório"),
 ]
 
+# Foto da seção "Onde estamos" (fachada em alta resolução).
+FOTO_CONTATO = ("fotos/fachada-hd.webp", "Fachada da Clínica Guadalupe, com estacionamento e vagas acessíveis")
+
+# "Para quem é" da página principal: motivos comuns para procurar a clínica.
+PARA_QUEM = [
+    ("Fala e comunicação", "A criança demora a falar, troca sons ou tem dificuldade de se expressar."),
+    ("Comportamento e emoções", "Birras intensas, medos, ansiedade ou dificuldade de se relacionar."),
+    ("Escola e aprendizagem", "Dificuldade na leitura, na escrita, na matemática ou na atenção."),
+    ("Autonomia e sentidos", "Dificuldade para comer, se vestir ou lidar com barulhos e texturas."),
+]
+
 # Etapas do "Como funciona" da página principal.
 ETAPAS = [
     ("Chame no WhatsApp", "Conte o que você busca para a criança. A equipe responde no horário de atendimento."),
@@ -98,7 +109,33 @@ EQUIPE = [INGRID, THAINA, AMANDA, RENATA, LUIZ, EMERSON]
 # Serviço pausado: "ativo": False. Ele some do site inteiro e o endereço passa a levar à
 # página principal. Para voltar, apague a linha "ativo" e gere de novo.
 TODOS_SERVICOS = [
-    {"slug": "psicologia-infantil", "nome": "Psicologia infantil", "servico_msg": "psicologia",
+    {"slug": "avaliacao-desenvolvimento-infantil", "foto": ("fotos/servico-terapia-ocupacional.webp", "Profissional e criança comemorando junto à parede de escalada"), "cor": "azul",
+     "nome": "Avaliação do desenvolvimento e TEA", "servico_msg": "avaliação do desenvolvimento (TEA)",
+     "h1": "Avaliação do desenvolvimento infantil e de TEA em João Pessoa",
+     "sub": "Para a família que percebe atraso na fala, pouco contato visual, dificuldade de interação ou comportamentos repetitivos. Profissionais de áreas diferentes avaliam a criança juntos, com um olhar integrado.",
+     "description": "Avaliação do desenvolvimento infantil e de TEA (autismo) em João Pessoa, com equipe multiprofissional. Agende na Clínica Guadalupe, Jardim Oceania.",
+     # --- LP completa (rascunho; revisar com a equipe da clínica, regra 102) ---
+     "nota_sinais": "Sinais como estes não fecham um diagnóstico. Eles mostram que vale conversar com profissionais:",
+     "sinais": [
+         "Fala poucas palavras para a idade ou deixou de falar palavras que já dizia",
+         "Pouco contato visual ou não atende quando é chamada pelo nome",
+         "Prefere brincar sozinha ou tem dificuldade de interagir com outras crianças",
+         "Movimentos repetitivos, apego forte a rotinas ou interesses muito restritos",
+         "Reações intensas a barulhos, texturas, roupas ou mudanças na rotina",
+         "A escola ou o pediatra sugeriram uma avaliação",
+     ],
+     "como": [
+         ("Chame no WhatsApp", "Conte o que você percebe no desenvolvimento da criança. A equipe tira suas dúvidas e explica como funciona a avaliação."),
+         ("Avaliação com a equipe", "Profissionais de áreas diferentes conversam com a família e observam como a criança brinca, se comunica e se relaciona."),
+         ("Devolutiva", "A equipe explica o que observou e orienta os próximos passos. Quando indicado, a família recebe o laudo."),
+     ],
+     "faq": [
+         ("Com que idade dá para avaliar?", "Não é preciso esperar uma idade certa. Se algo no desenvolvimento preocupa, vale agendar a avaliação."),
+         ("A avaliação já dá o diagnóstico?", "O diagnóstico depende do conjunto da avaliação e é feito pelos profissionais habilitados. A equipe explica cada etapa antes de começar."),
+         ("Por que várias áreas?", "Fala, comportamento, aprendizagem e sensorialidade se influenciam. Quando as áreas avaliam juntas, a família recebe uma visão mais completa da criança."),
+     ],
+     },
+    {"slug": "psicologia-infantil", "foto": ("fotos/servico-psicologia.webp", "Psicóloga em atividade com uma criança na mesa, com brinquedos"), "cor": "rosa", "nome": "Psicologia infantil", "servico_msg": "psicologia",
      "h1": "Psicologia infantil em João Pessoa",
      "sub": "Cuida das emoções e do comportamento da criança: ansiedade, medos, birras intensas, agressividade, isolamento ou dificuldade de se relacionar. O atendimento usa brincadeiras e jogos, com orientação à família.",
      "description": "Psicologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -122,7 +159,7 @@ TODOS_SERVICOS = [
      ],
      "equipe": [INGRID, THAINA],
      },
-    {"slug": "fonoaudiologia", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
+    {"slug": "fonoaudiologia", "foto": ("fotos/servico-fonoaudiologia.webp", "Profissional em atividade com jogo de letras com uma criança"), "cor": "verde", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
      "h1": "Fonoaudiologia infantil em João Pessoa",
      "sub": "Para a criança que demora a falar, troca sons, gagueja ou tem dificuldade de se expressar e de entender. Também cuida da mastigação, da deglutição e da respiração.",
      "description": "Fonoaudiologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -146,7 +183,7 @@ TODOS_SERVICOS = [
      ],
      "equipe": [AMANDA],
      },
-    {"slug": "terapia-ocupacional", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
+    {"slug": "terapia-ocupacional", "foto": ("fotos/sala-parede-escalada.webp", "Sala de terapia ocupacional com parede de escalada e mesa infantil"), "cor": "amarelo", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
      "h1": "Terapia ocupacional infantil em João Pessoa",
      "sub": "Ajuda a criança a ganhar autonomia no dia a dia (vestir-se, comer sozinha, segurar o lápis, brincar) e a lidar com sensibilidades a barulho, texturas e outros estímulos.",
      "description": "Terapia ocupacional infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -171,7 +208,7 @@ TODOS_SERVICOS = [
      # Quem atende. nome/registro = None até a clínica informar (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Terapeuta ocupacional", "nome": None, "registro": None}],
      },
-    {"slug": "fisioterapia-infantil", "ativo": False,  # sem profissional no momento (07/12/2026)
+    {"slug": "fisioterapia-infantil", "foto": ("fotos/servico-terapia-ocupacional.webp", "Profissional e criança junto à parede de escalada"), "cor": "azul", "ativo": False,  # sem profissional no momento (07/12/2026)
      "nome": "Fisioterapia infantil", "servico_msg": "fisioterapia",
      "h1": "Fisioterapia infantil em João Pessoa",
      "sub": "Acompanha o desenvolvimento motor: atraso para sentar, engatinhar ou andar, quedas frequentes, pouco equilíbrio, má postura ou andar na ponta dos pés.",
@@ -197,7 +234,7 @@ TODOS_SERVICOS = [
      # Quem atende. nome/registro = None até a clínica informar (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Fisioterapeuta", "nome": None, "registro": None}],
      },
-    {"slug": "psicopedagogia", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
+    {"slug": "psicopedagogia", "foto": ("fotos/servico-psicopedagogia.webp", "Profissional acompanhando uma criança em atividade de escrita"), "cor": "lilas", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
      "h1": "Psicopedagogia em João Pessoa",
      "sub": "Para a criança com dificuldade na leitura, na escrita ou na matemática, ou com pouca atenção nos estudos. Identifica onde está a dificuldade e monta estratégias com a família e a escola.",
      "description": "Psicopedagogia em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -221,7 +258,7 @@ TODOS_SERVICOS = [
      ],
      "equipe": [RENATA],
      },
-    {"slug": "nutricao-infantil", "nome": "Nutrição infantil", "servico_msg": "nutrição",
+    {"slug": "nutricao-infantil", "foto": ("fotos/servico-nutricao.webp", "Sala de atendimento infantil com mesa, cadeiras e brinquedos"), "cor": "verde", "nome": "Nutrição infantil", "servico_msg": "nutrição",
      "h1": "Nutrição infantil em João Pessoa",
      "sub": "Cuida da alimentação da criança: seletividade alimentar, peso, alergias e intolerâncias, introdução alimentar do bebê e refeições mais tranquilas em casa.",
      "description": "Nutrição infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -246,7 +283,7 @@ TODOS_SERVICOS = [
      # Quem atende: a clínica ainda não informou o nome (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Nutrição", "nome": None, "registro": None}],
      },
-    {"slug": "consulta-medica", "nome": "Consulta médica", "servico_msg": "consulta médica",
+    {"slug": "consulta-medica", "foto": ("fotos/consultorio.webp", "Consultório da Clínica Guadalupe com mesa, cadeiras e estante"), "cor": "azul", "nome": "Consulta médica", "servico_msg": "consulta médica",
      "h1": "Consulta médica em João Pessoa",
      "sub": "Clínico geral e psiquiatra com hora marcada, no Jardim Oceania. Os dois atendem crianças e adultos.",
      "description": "Consulta com clínico geral e psiquiatra em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
