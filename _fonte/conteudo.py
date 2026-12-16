@@ -53,14 +53,19 @@ LP_PRINCIPAL = {
     "description": "Agende a avaliação do seu filho na Clínica Guadalupe, clínica de desenvolvimento infantil no Jardim Oceania, João Pessoa.",
 }
 
-# Fotos do espaço (em assets/fotos/). Sem fotos de pacientes: divulgação de imagem de
-# criança só com autorização específica (Código de Cultura, regra 83).
-FOTO_TOPO = ("fotos/sala-armarios-coloridos.webp", "Sala de atendimento infantil com armários coloridos, mesa e cadeiras pequenas")
+# Fotos do espaço e de atendimentos (em assets/fotos/). Fotos com crianças e profissionais
+# só com autorização da família e do profissional (Código de Cultura, regras 094 e 098):
+# a clínica pede autorização a cada consulta (confirmado pelo Josenildo em 2026-12-16).
+# Não usar foto em que apareça nome ou dado que identifique a criança.
+FOTO_TOPO = ("fotos/atendimento-leitura.webp", "Profissional da Clínica Guadalupe em atividade de leitura com uma criança")
 FOTOS = [
     ("fotos/fachada.webp", "Fachada da Clínica Guadalupe com estacionamento e vagas acessíveis", "Fachada"),
+    ("fotos/atendimento-letras.webp", "Profissional e criança em atividade com letras na mesa", "Atividade com letras"),
     ("fotos/recepcao.webp", "Recepção da Clínica Guadalupe", "Recepção"),
+    ("fotos/atendimento-parede-escalada.webp", "Profissional e criança comemorando junto à parede de escalada", "Atendimento na sala de escalada"),
     ("fotos/sala-atendimento-infantil.webp", "Sala de atendimento com armários coloridos e brinquedos", "Sala de atendimento"),
     ("fotos/sala-parede-escalada.webp", "Sala com parede de escalada e mesa infantil", "Sala com parede de escalada"),
+    ("fotos/atendimento-mesa.webp", "Profissional acompanhando uma criança em atividade na mesa", "Atividade na mesa"),
     ("fotos/sala-integracao-sensorial.webp", "Sala com balanço, rede e escada suspensos", "Sala com balanços e escada"),
     ("fotos/consultorio.webp", "Consultório com mesa, cadeiras e estante", "Consultório"),
 ]
