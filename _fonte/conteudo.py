@@ -55,13 +55,14 @@ LP_PRINCIPAL = {
 
 # Fotos do espaço (em assets/fotos/). Sem fotos de pacientes: divulgação de imagem de
 # criança só com autorização específica (Código de Cultura, regra 83).
-FOTO_TOPO = ("fotos/sala-integracao-sensorial.webp", "Sala de atendimento com balanço, rede e escada suspensos")
+FOTO_TOPO = ("fotos/sala-armarios-coloridos.webp", "Sala de atendimento infantil com armários coloridos, mesa e cadeiras pequenas")
 FOTOS = [
-    ("fotos/fachada.webp", "Fachada da Clínica Guadalupe", "Fachada"),
+    ("fotos/fachada.webp", "Fachada da Clínica Guadalupe com estacionamento e vagas acessíveis", "Fachada"),
     ("fotos/recepcao.webp", "Recepção da Clínica Guadalupe", "Recepção"),
+    ("fotos/sala-atendimento-infantil.webp", "Sala de atendimento com armários coloridos e brinquedos", "Sala de atendimento"),
+    ("fotos/sala-parede-escalada.webp", "Sala com parede de escalada e mesa infantil", "Sala com parede de escalada"),
     ("fotos/sala-integracao-sensorial.webp", "Sala com balanço, rede e escada suspensos", "Sala com balanços e escada"),
-    ("fotos/consultorio.webp", "Sala de atendimento com mesa e armários coloridos", "Sala de atendimento"),
-    ("fotos/sala-atendimento.webp", "Sala com parede de escalada e mesa infantil", "Sala com parede de escalada"),
+    ("fotos/consultorio.webp", "Consultório com mesa, cadeiras e estante", "Consultório"),
 ]
 
 # Etapas do "Como funciona" da página principal.
