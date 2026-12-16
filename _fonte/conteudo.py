@@ -79,8 +79,10 @@ ETAPAS = [
 
 # Equipe (nomes e registros enviados pela clínica em 07/12/2026). Aparece na página
 # principal e, em cada serviço, na seção "Quem atende". Saiu da clínica = tirar daqui.
+# Foto opcional: "foto": "fotos/equipe-<nome>.webp" (quadrada, 240 px), só com autorização
+# do profissional (Código, regra 098) e enviada pela clínica.
 EMERSON = {"nome": "Emerson Serafim Galdino Monteiro", "cargo": "Médico psiquiatra", "registro": "CRM 10431"}
-INGRID = {"nome": "Ingrid Ourem", "cargo": "Psicóloga", "registro": "CRP 13/7542"}
+INGRID = {"nome": "Ingrid Ourem", "cargo": "Psicóloga", "registro": "CRP 13/7542", "foto": "fotos/equipe-ingrid-ourem.webp"}
 LUIZ = {"nome": "Luiz Felipe Duarte dos Santos", "cargo": "Médico clínico geral", "registro": "CRM 15657"}
 RENATA = {"nome": "Renata Dias de Araújo Pereira", "cargo": "Psicopedagoga", "registro": "ABPP 2394-25"}
 THAINA = {"nome": "Thainá Fernanda Costa", "cargo": "Psicóloga", "registro": "CRP 13/9991"}

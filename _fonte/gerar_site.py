@@ -188,8 +188,8 @@ def escrever(caminho_rel, conteudo):
         f.write(conteudo)
 
 
-def cartao_equipe(m):
-    """Cartão de um profissional. Sem nome informado, mostra só o cargo."""
+def cartao_equipe(m, p=""):
+    """Cartão de um profissional. Sem nome informado, mostra só o cargo. Com "foto", mostra a foto no lugar do ícone."""
     cargo = m["cargo"]
     if m.get("nome") == C["rt_nome"]:
         cargo += " · " + C["rt_rotulo"]
@@ -198,7 +198,10 @@ def cartao_equipe(m):
         linhas = f'<p class="eq-nome">{E(m["nome"])}</p>' + linhas
     if m.get("registro"):
         linhas += f'<p class="eq-reg">{E(m["registro"])}</p>'
-    return f'      <div class="eq-card"><span class="eq-foto">{ICONE_PESSOA}</span><div>{linhas}</div></div>'
+    foto = ICONE_PESSOA
+    if m.get("foto"):
+        foto = f'<img src="{p}assets/{m["foto"]}" alt="{E(m.get("nome", cargo))}" width="64" height="64" loading="lazy">'
+    return f'      <div class="eq-card"><span class="eq-foto">{foto}</span><div>{linhas}</div></div>'
 
 
 def pagina_inicial():
@@ -339,7 +342,7 @@ def pagina_lp_completa(s):
         membros = list(s["equipe"])
         if C["rt_nome"] not in [m.get("nome") for m in membros]:
             membros.append({"nome": C["rt_nome"], "cargo": C["rt_cargo"], "registro": C["rt_registro"]})
-        cards = [cartao_equipe(m) for m in membros]
+        cards = [cartao_equipe(m, p) for m in membros]
         equipe = f"""<section class="secao" aria-labelledby="eq-titulo">
   <div class="in">
     <h2 id="eq-titulo">Quem atende</h2>
