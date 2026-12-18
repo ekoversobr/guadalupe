@@ -547,6 +547,7 @@ def pagina_lp(slug, h1, sub, description, selecionado=None):
       {E(rt_linha())} · <a href="{p}privacidade/">Privacidade</a></p>
   </section>
 </main>
+{botao_flutuante(p)}
 </body>
 </html>
 """
