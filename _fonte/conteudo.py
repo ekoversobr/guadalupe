@@ -97,7 +97,7 @@ INGRID = {"nome": "Ingrid Ourem", "cargo": "Psicóloga", "registro": "CRP 13/754
 LUIZ = {"nome": "Luiz Felipe Duarte dos Santos", "cargo": "Médico clínico geral", "registro": "CRM 15657"}
 RENATA = {"nome": "Renata Dias de Araújo Pereira", "cargo": "Psicopedagoga", "registro": "ABPP 2394-25"}
 THAINA = {"nome": "Thainá Fernanda Costa", "cargo": "Psicóloga", "registro": "CRP 13/9991"}
-AMANDA = {"nome": "Amanda Kathleen Lima Pereira", "cargo": "Fonoaudióloga", "registro": "CRFa 4-15040"}
+AMANDA = {"nome": "Amanda Kathleen Lima Pereira", "cargo": "Fonoaudióloga", "registro": "CRFa 4-15040", "foto": "fotos/equipe-amanda-kathleen.webp"}
 EQUIPE = [INGRID, THAINA, AMANDA, RENATA, LUIZ, EMERSON]
 
 # Serviços: cada um vira uma página (rascunho de texto; quais viram LP de campanha: a definir) em /<slug>/ e pode ser usado como sitelink.
