@@ -70,6 +70,17 @@ FOTOS = [
     ("fotos/consultorio.webp", "Consultório com mesa, cadeiras e estante", "Consultório"),
 ]
 
+# Depoimentos em vídeo (YouTube Shorts do canal da clínica). Famílias com
+# autorização de imagem (os mesmos vídeos já publicados no Instagram da clínica).
+# Legendas sem promessa de cura ou resultado (Código, cap. 12, regra 100).
+# Formato: (id_do_youtube, legenda).
+DEPOIMENTOS = [
+    ("zr3ZKWCzbew", "Depoimento — mãe do Vicente"),
+    ("ANGxxvsGUjM", "Depoimento — família do Fábio"),
+    ("7ZkT6FHQdm0", "Rastreio ocular, parte da avaliação"),
+    # ("ID_DA_MICHELE", "Depoimento — Michele"),  # aguardando link completo
+]
+
 # Foto da seção "Onde estamos" (fachada em alta resolução).
 FOTO_CONTATO = ("fotos/fachada-hd.webp", "Fachada da Clínica Guadalupe, com estacionamento e vagas acessíveis")
 

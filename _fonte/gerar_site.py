@@ -23,7 +23,7 @@ from conteudo import (CLINICA as C, HOME, LP_PRINCIPAL as LP, ETAPAS, SERVICOS, 
                       REDIRECIONAMENTOS, MSG_HOME, FOTO_TOPO, FOTOS,
                       EQUIPE, SELOS, DIFERENCIAIS, FAQ_GERAL, AVALIACOES, GOOGLE_PERFIL,
                       LINKS as L, MSG_INSTAGRAM, SERVICOS_LINKS,
-                      FOTO_CONTATO, PARA_QUEM)
+                      FOTO_CONTATO, PARA_QUEM, DEPOIMENTOS)
 
 E = html.escape
 
@@ -227,6 +227,22 @@ def pagina_inicial():
     fotos = "\n".join(
         f'      <li class="revela"><figure><img src="assets/{a}" alt="{E(alt)}" width="600" height="600" loading="lazy">'
         f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS)
+    depoimentos = "\n".join(
+        f'      <li class="depo revela"><div class="depo-moldura">'
+        f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{E(leg)}" loading="lazy" '
+        f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+        f'<p class="depo-leg">{E(leg)}</p></li>' for vid, leg in DEPOIMENTOS)
+    secao_depoimentos = f"""<section class="secao" id="depoimentos" aria-labelledby="depo-titulo">
+  <div class="in">
+    <p class="sobretitulo">Histórias reais</p>
+    <h2 id="depo-titulo">Famílias que confiam na Guadalupe</h2>
+    <ul class="grade-depo">
+{depoimentos}
+    </ul>
+  </div>
+</section>
+""" if DEPOIMENTOS else ""
     etapas = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in ETAPAS)
     equipe = "\n".join(cartao_equipe(m) for m in EQUIPE)
     corpo = f"""{topo("")}<main>
@@ -280,7 +296,7 @@ def pagina_inicial():
     </ul>
   </div>
 </section>
-<section class="secao destaque" aria-labelledby="sobre-titulo">
+{secao_depoimentos}<section class="secao destaque" aria-labelledby="sobre-titulo">
   <div class="in estreito texto">
     <h2 id="sobre-titulo">Sobre a {E(C["nome"])}</h2>
 {sobre}
