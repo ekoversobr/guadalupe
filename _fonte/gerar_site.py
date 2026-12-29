@@ -153,6 +153,7 @@ def topo(prefixo):
       <a href="{prefixo}#servicos">Serviços</a>
       <a href="{prefixo}#equipe">Equipe</a>
       <a href="{prefixo}#espaco">Espaço</a>
+      <a href="{prefixo}depoimentos/">Depoimentos</a>
       <a href="{prefixo}#onde-estamos">Onde estamos</a>
       {botao_wa("Agendar", "btn btn-wa btn-sm menu-cta", prefixo)}
     </nav>
@@ -240,22 +241,6 @@ def pagina_inicial():
     fotos = "\n".join(
         f'      <li class="revela"><figure><img src="assets/{a}" alt="{E(alt)}" width="600" height="600" loading="lazy">'
         f'<figcaption>{E(leg)}</figcaption></figure></li>' for a, alt, leg in FOTOS)
-    depoimentos = "\n".join(
-        f'      <li class="depo revela"><div class="depo-moldura">'
-        f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{E(leg)}" loading="lazy" '
-        f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
-        f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
-        f'<p class="depo-leg">{E(leg)}</p></li>' for vid, leg in DEPOIMENTOS)
-    secao_depoimentos = f"""<section class="secao" id="depoimentos" aria-labelledby="depo-titulo">
-  <div class="in">
-    <p class="sobretitulo">Histórias reais</p>
-    <h2 id="depo-titulo">Famílias que confiam na Guadalupe</h2>
-    <ul class="grade-depo">
-{depoimentos}
-    </ul>
-  </div>
-</section>
-""" if DEPOIMENTOS else ""
     etapas = "\n".join(f"      <li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in ETAPAS)
     equipe = "\n".join(cartao_equipe(m) for m in EQUIPE)
     corpo = f"""{topo("")}<main>
@@ -309,7 +294,7 @@ def pagina_inicial():
     </ul>
   </div>
 </section>
-{secao_depoimentos}<section class="secao destaque" aria-labelledby="sobre-titulo">
+<section class="secao destaque" aria-labelledby="sobre-titulo">
   <div class="in estreito texto">
     <h2 id="sobre-titulo">Sobre a {E(C["nome"])}</h2>
 {sobre}
@@ -727,6 +712,37 @@ def pagina_privacidade():
     escrever("privacidade/index.html", pagina)
 
 
+def pagina_depoimentos():
+    """Página própria de depoimentos em vídeo (saiu da home em 2026-12-29).
+    Famílias com autorização de imagem; legendas sem promessa de resultado (Código, cap. 12)."""
+    p = "../"
+    depoimentos = "\n".join(
+        f'      <li class="depo revela"><div class="depo-moldura">'
+        f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{E(leg)}" loading="lazy" '
+        f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+        f'<p class="depo-leg">{E(leg)}</p></li>' for vid, leg in DEPOIMENTOS)
+    corpo = f"""{topo(p)}<main>
+<section class="secao" aria-labelledby="depo-titulo">
+  <div class="in">
+    <p class="sobretitulo">Histórias reais</p>
+    <h1 id="depo-titulo">Famílias que confiam na Guadalupe</h1>
+    <p class="form-intro">Vídeos de famílias atendidas na clínica, compartilhados com a autorização delas. Cada caso é único: estes relatos são experiências pessoais e não representam garantia de resultado.</p>
+    <ul class="grade-depo">
+{depoimentos}
+    </ul>
+    <p class="acoes centro">{botao_wa("Agendar avaliação pelo WhatsApp", "btn btn-wa", p, "depoimentos")}
+      <a class="btn btn-claro" href="{p}">Voltar à página inicial</a></p>
+  </div>
+</section>
+</main>
+"""
+    pagina = cabeca(f'Depoimentos de famílias | {C["nome"]}',
+                    f'Vídeos de famílias atendidas na {C["nome"]}, clínica de desenvolvimento infantil no Jardim Oceania, João Pessoa. Compartilhados com autorização.',
+                    "depoimentos/", p, jsonld_clinica()) + corpo + rodape(p)
+    escrever("depoimentos/index.html", pagina)
+
+
 def redirecionamentos():
     for antigo, novo in REDIRECIONAMENTOS.items():
         arquivo = antigo.endswith(".html")
@@ -758,7 +774,9 @@ def pagina_404():
 
 def sitemap():
     urls = ([C["url_base"], C["url_base"] + LP["slug"] + "/"]
-            + [C["url_base"] + s["slug"] + "/" for s in SERVICOS] + [C["url_base"] + "privacidade/"])
+            + [C["url_base"] + s["slug"] + "/" for s in SERVICOS]
+            + ([C["url_base"] + "depoimentos/"] if DEPOIMENTOS else [])
+            + [C["url_base"] + "privacidade/"])
     corpo = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
     escrever("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{corpo}\n</urlset>\n')
     escrever("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {C['url_base']}sitemap.xml\n")
@@ -799,6 +817,8 @@ if __name__ == "__main__":
         else:
             pagina_lp(s["slug"], s["h1"], s["sub"], s["description"], selecionado=s["slug"])
     pagina_privacidade()
+    if DEPOIMENTOS:
+        pagina_depoimentos()
     pagina_links()
     redirecionamentos()
     pagina_404()

@@ -120,7 +120,7 @@ EQUIPE = [INGRID, THAINA, AMANDA, RENATA, LUIZ, EMERSON]
 # Serviço pausado: "ativo": False. Ele some do site inteiro e o endereço passa a levar à
 # página principal. Para voltar, apague a linha "ativo" e gere de novo.
 TODOS_SERVICOS = [
-    {"slug": "avaliacao-desenvolvimento-infantil", "foto": ("fotos/servico-terapia-ocupacional.webp", "Profissional e criança comemorando junto à parede de escalada"), "cor": "azul",
+    {"slug": "avaliacao-desenvolvimento-infantil-joao-pessoa", "foto": ("fotos/servico-terapia-ocupacional.webp", "Profissional e criança comemorando junto à parede de escalada"), "cor": "azul",
      "nome": "Avaliação do desenvolvimento e TEA", "servico_msg": "avaliação do desenvolvimento (TEA)",
      "h1": "Avaliação do desenvolvimento infantil e de TEA em João Pessoa",
      "sub": "Para a família que percebe atraso na fala, pouco contato visual, dificuldade de interação ou comportamentos repetitivos. Profissionais de áreas diferentes avaliam a criança juntos, com um olhar integrado.",
@@ -146,7 +146,7 @@ TODOS_SERVICOS = [
          ("Por que várias áreas?", "Fala, comportamento, aprendizagem e sensorialidade se influenciam. Quando as áreas avaliam juntas, a família recebe uma visão mais completa da criança."),
      ],
      },
-    {"slug": "psicologia-infantil", "foto": ("fotos/servico-psicologia.webp", "Psicóloga em atividade com uma criança na mesa, com brinquedos"), "cor": "rosa", "nome": "Psicologia infantil", "servico_msg": "psicologia",
+    {"slug": "psicologia-infantil-joao-pessoa", "foto": ("fotos/servico-psicologia.webp", "Psicóloga em atividade com uma criança na mesa, com brinquedos"), "cor": "rosa", "nome": "Psicologia infantil", "servico_msg": "psicologia",
      "h1": "Psicologia infantil em João Pessoa",
      "sub": "Cuida das emoções e do comportamento da criança: ansiedade, medos, birras intensas, agressividade, isolamento ou dificuldade de se relacionar. O atendimento usa brincadeiras e jogos, com orientação à família.",
      "description": "Psicologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -170,7 +170,7 @@ TODOS_SERVICOS = [
      ],
      "equipe": [INGRID, THAINA],
      },
-    {"slug": "fonoaudiologia", "foto": ("fotos/servico-fonoaudiologia.webp", "Profissional em atividade com jogo de letras com uma criança"), "cor": "verde", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
+    {"slug": "fonoaudiologia-infantil-joao-pessoa", "foto": ("fotos/servico-fonoaudiologia.webp", "Profissional em atividade com jogo de letras com uma criança"), "cor": "verde", "nome": "Fonoaudiologia infantil", "servico_msg": "fonoaudiologia",
      "h1": "Fonoaudiologia infantil em João Pessoa",
      "sub": "Para a criança que demora a falar, troca sons, gagueja ou tem dificuldade de se expressar e de entender. Também cuida da mastigação, da deglutição e da respiração.",
      "description": "Fonoaudiologia infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -194,7 +194,7 @@ TODOS_SERVICOS = [
      ],
      "equipe": [AMANDA],
      },
-    {"slug": "terapia-ocupacional", "foto": ("fotos/sala-parede-escalada.webp", "Sala de terapia ocupacional com parede de escalada e mesa infantil"), "cor": "amarelo", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
+    {"slug": "terapia-ocupacional-infantil-joao-pessoa", "foto": ("fotos/sala-parede-escalada.webp", "Sala de terapia ocupacional com parede de escalada e mesa infantil"), "cor": "amarelo", "nome": "Terapia ocupacional", "servico_msg": "terapia ocupacional",
      "h1": "Terapia ocupacional infantil em João Pessoa",
      "sub": "Ajuda a criança a ganhar autonomia no dia a dia (vestir-se, comer sozinha, segurar o lápis, brincar) e a lidar com sensibilidades a barulho, texturas e outros estímulos.",
      "description": "Terapia ocupacional infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -245,7 +245,7 @@ TODOS_SERVICOS = [
      # Quem atende. nome/registro = None até a clínica informar (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Fisioterapeuta", "nome": None, "registro": None}],
      },
-    {"slug": "psicopedagogia", "foto": ("fotos/servico-psicopedagogia.webp", "Profissional acompanhando uma criança em atividade de escrita"), "cor": "lilas", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
+    {"slug": "psicopedagogia-joao-pessoa", "foto": ("fotos/servico-psicopedagogia.webp", "Profissional acompanhando uma criança em atividade de escrita"), "cor": "lilas", "nome": "Psicopedagogia", "servico_msg": "psicopedagogia",
      "h1": "Psicopedagogia em João Pessoa",
      "sub": "Para a criança com dificuldade na leitura, na escrita ou na matemática, ou com pouca atenção nos estudos. Identifica onde está a dificuldade e monta estratégias com a família e a escola.",
      "description": "Psicopedagogia em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -295,7 +295,7 @@ TODOS_SERVICOS = [
      # Quem atende: a clínica ainda não informou o nome (sem nome, a seção não aparece).
      "equipe": [{"cargo": "Nutrição", "nome": None, "registro": None}],
      },
-    {"slug": "consulta-medica", "foto": ("fotos/consultorio.webp", "Consultório da Clínica Guadalupe com mesa, cadeiras e estante"), "cor": "azul", "nome": "Consulta médica", "servico_msg": "consulta médica",
+    {"slug": "consulta-medica-joao-pessoa", "foto": ("fotos/consultorio.webp", "Consultório da Clínica Guadalupe com mesa, cadeiras e estante"), "cor": "azul", "nome": "Consulta médica", "servico_msg": "consulta médica",
      "h1": "Consulta médica em João Pessoa",
      "sub": "Clínico geral e psiquiatra com hora marcada, no Jardim Oceania. Os dois atendem crianças e adultos.",
      "description": "Consulta com clínico geral e psiquiatra em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -355,8 +355,15 @@ MSG_HOME = ("Olá! Tudo bem? 😊\n"
             "os serviços oferecidos e receber mais informações sobre os atendimentos e agendamentos.")
 
 # Endereços antigos que devem redirecionar (mantendo o gclid). "" = página principal.
+# Slugs antigos (antes de 2026-12-29) → novo padrão "<serviço>-joao-pessoa" (como a Eko Dental).
 REDIRECIONAMENTOS = {
     "praticas-integrativas": "",  # a clínica não oferece
+    "avaliacao-desenvolvimento-infantil": "avaliacao-desenvolvimento-infantil-joao-pessoa/",
+    "psicologia-infantil": "psicologia-infantil-joao-pessoa/",
+    "fonoaudiologia": "fonoaudiologia-infantil-joao-pessoa/",
+    "terapia-ocupacional": "terapia-ocupacional-infantil-joao-pessoa/",
+    "psicopedagogia": "psicopedagogia-joao-pessoa/",
+    "consulta-medica": "consulta-medica-joao-pessoa/",
     **{s["slug"]: "" for s in TODOS_SERVICOS if not s.get("ativo", True)},
 }
 
