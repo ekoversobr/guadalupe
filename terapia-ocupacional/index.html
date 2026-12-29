@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="pt-BR" data-marca="Clínica Guadalupe">
 <head>
+<!-- Consent Mode v2: padrão negado ANTES do GTM; restaura o aceite salvo (LGPD) -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{if(localStorage.getItem('guadalupe_consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});dataLayer.push({event:'consent_granted'});}}catch(e){}
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -23,16 +29,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=da8c1519">
+<link rel="stylesheet" href="../assets/site.css?v=49ad7bb3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Clínica Guadalupe", "description": "Clínica de Desenvolvimento Infantil", "url": "https://www.clinicaguadalupejpa.com.br/", "image": "https://www.clinicaguadalupejpa.com.br/assets/logo-guadalupe.png", "telephone": "+5583998628610", "address": {"@type": "PostalAddress", "streetAddress": "Rua Antônio Justino de Andrade, 169", "addressLocality": "João Pessoa", "addressRegion": "PB", "postalCode": "58037-068", "addressCountry": "BR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "19:00"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é integração sensorial?", "acceptedAnswer": {"@type": "Answer", "text": "É uma abordagem da terapia ocupacional para a criança que reage demais ou de menos a sons, toques e movimentos. Na clínica, o atendimento usa salas com balanços, rede e escada suspensos."}}, {"@type": "Question", "name": "A família participa do atendimento?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A família recebe orientações para adaptar a rotina e estimular a autonomia da criança no dia a dia."}}, {"@type": "Question", "name": "Atende qual idade?", "acceptedAnswer": {"@type": "Answer", "text": "Todas as idades, com foco no atendimento de crianças."}}, {"@type": "Question", "name": "Preciso de encaminhamento médico?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você pode agendar direto pelo WhatsApp."}}, {"@type": "Question", "name": "Atende plano de saúde?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O atendimento é somente particular."}}, {"@type": "Question", "name": "Tem estacionamento?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, estacionamento na frente da clínica, com acesso para pessoas com deficiência ou mobilidade reduzida."}}]}</script>
-<script src="../assets/site.js?v=5e8a2f2c" defer></script>
+<script src="../assets/site.js?v=0b960258" defer></script>
 </head>
 <body class="pagina-lpc">
 <div class="faixa-cores" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TLVG8JJH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="consent-banner" class="consent-banner" hidden role="dialog" aria-label="Aviso de cookies">
+  <p class="consent-text">Usamos cookies para medir resultados e melhorar sua experiência. Você escolhe. <a href="../privacidade/">Política de privacidade</a></p>
+  <div class="consent-actions">
+    <button type="button" id="consent-accept" class="consent-accept">Aceitar</button>
+    <button type="button" id="consent-reject" class="consent-reject">Recusar</button>
+  </div>
+</div>
 <header class="topo topo-lp">
   <div class="topo-in">
     <a class="marca" href="../" aria-label="Clínica Guadalupe, página inicial">

@@ -93,6 +93,12 @@ def cabeca(titulo, descricao, caminho, prefixo, jsonld=None, classe_body="", noi
     return f"""<!doctype html>
 <html lang="pt-BR" data-marca="{E(C["nome"])}">
 <head>
+<!-- Consent Mode v2: padrão negado ANTES do GTM; restaura o aceite salvo (LGPD) -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500}});
+try{{if(localStorage.getItem('guadalupe_consent')==='granted'){{gtag('consent','update',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});dataLayer.push({{event:'consent_granted'}});}}}}catch(e){{}}
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
 new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
@@ -123,6 +129,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={C["gtm"]}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="consent-banner" class="consent-banner" hidden role="dialog" aria-label="Aviso de cookies">
+  <p class="consent-text">Usamos cookies para medir resultados e melhorar sua experiência. Você escolhe. <a href="{prefixo}privacidade/">Política de privacidade</a></p>
+  <div class="consent-actions">
+    <button type="button" id="consent-accept" class="consent-accept">Aceitar</button>
+    <button type="button" id="consent-reject" class="consent-reject">Recusar</button>
+  </div>
+</div>
 """
 
 
