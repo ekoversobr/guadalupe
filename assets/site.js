@@ -81,6 +81,7 @@
       ev.preventDefault();
       var nome = form.nome.value.trim().replace(/\s+/g, " ");
       var proc = form.procedimento.value;
+      var tel = form.telefone ? form.telefone.value.trim().replace(/\s+/g, " ") : "";
       var aviso = document.getElementById("form-aviso");
       if (nome.length < 2) {
         aviso.textContent = "Informe seu nome para continuar.";
@@ -93,6 +94,7 @@
       var msg = dados.gclid
         ? "Olá, tudo bem? Me chamo " + nome + ". Cliquei no anúncio da " + MARCA + " no Google e gostaria de " + pedido + "."
         : "Olá, tudo bem? Me chamo " + nome + ". Gostaria de " + pedido + " na " + MARCA + ".";
+      if (tel) msg += " Meu telefone para contato: " + tel + ".";
       msg += " (cód. " + dados.codigo + ")";
       envio.href = "https://wa.me/" + envio.href.split("wa.me/")[1].split("?")[0] + "?text=" + encodeURIComponent(msg);
       avisarGTM(proc);

@@ -440,6 +440,10 @@ h1, h2 { overflow-wrap: break-word; }
   .lp-hero-grade { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
 }
 
+/* Formulário: rótulo opcional e introdução na home */
+.label-opc { font-weight: 400; color: #64748b; font-size: .9em; }
+.form-intro { margin: 0 0 1rem; color: var(--azul-escuro); }
+
 /* Banner de consentimento (LGPD) */
 .consent-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 1000; max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #d8e6ef; box-shadow: 0 8px 30px rgba(0,0,0,.15); border-radius: 12px; padding: 1rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .consent-banner[hidden] { display: none; }

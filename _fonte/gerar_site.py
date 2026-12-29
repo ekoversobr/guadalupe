@@ -329,6 +329,13 @@ def pagina_inicial():
 {faq_home}
   </div>
 </section>
+<section class="secao" id="agendar" aria-labelledby="form-home-titulo">
+  <div class="in estreito">
+    <h2 id="form-home-titulo">Agende pelo WhatsApp</h2>
+    <p class="form-intro">Deixe seu nome e o que você procura. A conversa abre no WhatsApp com a mensagem pronta.</p>
+    {formulario_wa("", None)}
+  </div>
+</section>
 <section class="secao local" id="onde-estamos" aria-labelledby="onde-titulo">
   <div class="in grade-2">
     <div>
@@ -368,6 +375,8 @@ def formulario_wa(p, selecionado):
     return f"""<form id="form-agendar" class="form-wa" novalidate>
       <label for="nome">Seu nome</label>
       <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" placeholder="Como podemos chamar você?" required>
+      <label for="telefone">Telefone <span class="label-opc">(opcional)</span></label>
+      <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(83) 90000-0000">
       <label for="procedimento">Serviço</label>
       <select id="procedimento" name="procedimento">
 {opcoes}
@@ -562,6 +571,8 @@ def pagina_lp(slug, h1, sub, description, selecionado=None):
     <form id="form-agendar" novalidate>
       <label for="nome">Seu nome</label>
       <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" placeholder="Como podemos chamar você?" required>
+      <label for="telefone">Telefone <span class="label-opc">(opcional)</span></label>
+      <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(83) 90000-0000">
       <label for="procedimento">Serviço</label>
       <select id="procedimento" name="procedimento">
 {opcoes}

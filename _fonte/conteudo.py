@@ -380,7 +380,7 @@ MSG_INSTAGRAM = "Olá! Vim pelo Instagram da Clínica Guadalupe e gostaria de ag
 # Cartões de serviço da /links/. "pedido" completa a frase "...gostaria de agendar <pedido>."
 # "icone" = desenho em gerar_site.py; "cor" = cor do quadradinho (cores do logo).
 SERVICOS_LINKS = [
-    {"nome": "Autismo e TDAH", "sub": "Avaliação com emissão de laudo", "icone": "pecas", "cor": "azul",
+    {"nome": "Autismo e TDAH", "sub": "Avaliação multiprofissional", "icone": "pecas", "cor": "azul",
      "pedido": "uma avaliação de autismo (TEA) ou TDAH"},
     {"nome": "Psicologia infantil", "sub": "Emoções e comportamento", "icone": "coracao", "cor": "rosa",
      "pedido": "uma avaliação de psicologia infantil"},
