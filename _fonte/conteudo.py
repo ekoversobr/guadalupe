@@ -269,7 +269,8 @@ TODOS_SERVICOS = [
      ],
      "equipe": [RENATA],
      },
-    {"slug": "nutricao-infantil", "foto": ("fotos/servico-nutricao.webp", "Sala de atendimento infantil com mesa, cadeiras e brinquedos"), "cor": "verde", "nome": "Nutrição infantil", "servico_msg": "nutrição",
+    {"slug": "nutricao-infantil", "foto": ("fotos/servico-nutricao.webp", "Sala de atendimento infantil com mesa, cadeiras e brinquedos"), "cor": "verde", "ativo": False,  # sem profissional no momento (29/12/2026)
+     "nome": "Nutrição infantil", "servico_msg": "nutrição",
      "h1": "Nutrição infantil em João Pessoa",
      "sub": "Cuida da alimentação da criança: seletividade alimentar, peso, alergias e intolerâncias, introdução alimentar do bebê e refeições mais tranquilas em casa.",
      "description": "Nutrição infantil em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
@@ -389,8 +390,9 @@ SERVICOS_LINKS = [
      "pedido": "uma avaliação de terapia ocupacional"},
     {"nome": "Psicopedagogia", "sub": "Leitura, escrita e escola", "icone": "livro", "cor": "lilas",
      "pedido": "uma avaliação de psicopedagogia"},
-    {"nome": "Nutrição infantil", "sub": "Seletividade e alimentação", "icone": "maca", "cor": "verde",
-     "pedido": "uma avaliação de nutrição infantil"},
+    # Nutrição infantil pausada em 29/12/2026 (sem profissional). Para voltar, descomente.
+    # {"nome": "Nutrição infantil", "sub": "Seletividade e alimentação", "icone": "maca", "cor": "verde",
+    #  "pedido": "uma avaliação de nutrição infantil"},
     {"nome": "Psiquiatria", "sub": "Criança e adulto · Dr. Emerson", "icone": "mente", "cor": "lilas",
      "pedido": "uma consulta com o psiquiatra"},
     {"nome": "Clínico geral", "sub": "Saúde da família · Dr. Luiz Felipe", "icone": "esteto", "cor": "azul",

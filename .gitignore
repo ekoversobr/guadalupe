@@ -8,3 +8,12 @@ _fonte/__pycache__/
 !.dev.vars.example
 .env*
 !.env.example
+
+*.psd
+*.ai
+*.mp4
+*.mov
+*.docx
+*.xlsx
+*.pdf
+_privado/
