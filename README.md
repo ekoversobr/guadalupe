@@ -33,7 +33,7 @@ O script reescreve todos os HTML. Não edite os HTML gerados à mão: a próxima
 Ao trocar de domínio, mude `url_base` em `_fonte/conteudo.py` e gere de novo.
 
 ## Mensuração
-- **GTM**: o ID do contêiner vai em `CLINICA["gtm"]`. Importe `_fonte/gtm-ga4-template.json` no contêiner (Administrador > Importar contêiner > Mesclar) e troque `G-PREENCHER` pelo ID do GA4 na variável "CONST - GA4 ID".
+- **GTM**: contêiner `GTM-TLVG8JJH` (em `CLINICA["gtm"]`). O `_fonte/gtm-ga4-template.json` já está com os IDs reais: GA4 `G-M1ZZJ1JGC9` (propriedade 569423546) na variável "CONST - GA4 ID". Ao replicar para outro cliente, trocar só esse ID.
 - **Google Ads**: criar a conversão "Contato - Botão WPP" (tag de conversão do Google Ads no GTM) disparando no clique em links `wa.me`. Mede intenção de contato, não conversa nem agendamento.
 - **Código de atendimento**: `assets/site.js` gera um código (ex.: GD7F3K, sempre começa com GD) para quem chega por anúncio (`gclid`), coloca o código no fim da mensagem do WhatsApp e envia o evento `whatsapp_click` (com `servico` e `origem_anuncio`) ao dataLayer.
 - **Planilha**: criar "Eko Digital | Clínica Guadalupe – Controle de Leads e Agendamentos (Google Ads)" com a aba "Cliques do site" (colunas: código, GCLID, data, página). Instalar `_fonte/apps-script-planilha.gs` (passo a passo no topo do arquivo) e colar a URL `/exec` em `ENDPOINT`. A recepção anota o código que chega no WhatsApp; agendamentos voltam ao Google Ads como conversão offline.

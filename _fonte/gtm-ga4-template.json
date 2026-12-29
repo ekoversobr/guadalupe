@@ -11,7 +11,7 @@
       "accountId": "0",
       "containerId": "0",
       "name": "Clinica Guadalupe",
-      "publicId": "GTM-PREENCHER",
+      "publicId": "GTM-TLVG8JJH",
       "usageContext": ["WEB"]
     },
     "tag": [
@@ -85,7 +85,7 @@
         "name": "CONST - GA4 ID",
         "type": "c",
         "parameter": [
-          { "type": "TEMPLATE", "key": "value", "value": "G-PREENCHER" }
+          { "type": "TEMPLATE", "key": "value", "value": "G-M1ZZJ1JGC9" }
         ],
         "notes": "Unico ponto a trocar ao replicar para outro cliente."
       },
