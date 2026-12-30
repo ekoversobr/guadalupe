@@ -155,7 +155,7 @@ TODOS_SERVICOS = [
      "h1": "Terapia ABA infantil em João Pessoa",
      "sub": "A Análise do Comportamento Aplicada (ABA) é uma abordagem baseada em evidências para desenvolver comunicação, autonomia e habilidades sociais da criança, muito usada no cuidado do autismo (TEA). O trabalho é individualizado e feito junto com a família.",
      "description": "Terapia ABA infantil (Análise do Comportamento Aplicada) em João Pessoa, no cuidado do autismo (TEA). Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
-     # --- LP completa (rascunho; revisar com a equipe da clínica, regra 102) ---
+     # --- LP completa (aprovada por Josenildo em 2026-12-30) ---
      "nota_sinais": "A terapia ABA costuma ser indicada quando a família ou a escola percebem situações como estas:",
      "sinais": [
          "Diagnóstico ou suspeita de autismo (TEA) com indicação de intervenção",
@@ -181,7 +181,7 @@ TODOS_SERVICOS = [
      "h1": "Modelo Denver (ESDM) para crianças em João Pessoa",
      "sub": "O Modelo Denver (ESDM) é uma abordagem de intervenção precoce para crianças pequenas com autismo (TEA), feita por meio da brincadeira e das rotinas do dia a dia, estimulando comunicação, interação e desenvolvimento, com a família por perto.",
      "description": "Modelo Denver (ESDM), intervenção precoce no autismo (TEA) para crianças pequenas em João Pessoa. Agende na Clínica Guadalupe, Jardim Oceania, pelo WhatsApp.",
-     # --- LP completa (rascunho; revisar com a equipe da clínica, regra 102) ---
+     # --- LP completa (aprovada por Josenildo em 2026-12-30) ---
      "nota_sinais": "O Modelo Denver costuma ser indicado para crianças pequenas quando a família percebe sinais como estes:",
      "sinais": [
          "Diagnóstico ou suspeita de autismo (TEA) na primeira infância",
