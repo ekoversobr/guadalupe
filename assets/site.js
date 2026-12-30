@@ -69,6 +69,8 @@
       servico: servico || "",
       origem_anuncio: dados.gclid ? "google_ads" : "outra"
     });
+    // Meta Pixel (só age se o pixel estiver instalado e com consentimento): lead de contato.
+    if (typeof fbq === "function") fbq("track", "Contact");
   }
 
   // Páginas de serviço: formulário curto que abre o WhatsApp com a mensagem pronta.
@@ -212,6 +214,7 @@
         }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "consent_granted" });
+        if (typeof fbq === "function") fbq("consent", "grant");
         cbEl.hidden = true;
       });
       if (cbRecusar) cbRecusar.addEventListener("click", function () {

@@ -30,7 +30,8 @@ E = html.escape
 
 def conferir():
     """Para a geração e lista o que falta, em vez de publicar página com lacuna."""
-    faltando = [f"CLINICA['{k}']" for k, v in C.items() if v in (None, "", [])]
+    opcionais_clinica = {"meta_pixel"}  # campos que podem ficar vazios sem barrar a geração
+    faltando = [f"CLINICA['{k}']" for k, v in C.items() if v in (None, "", []) and k not in opcionais_clinica]
     faltando += [f"HOME['{k}']" for k, v in HOME.items() if v in (None, "", [])]
     faltando += [f"LP_PRINCIPAL['{k}']" for k, v in LP.items() if v in (None, "", [])]
     if not SERVICOS:
@@ -90,6 +91,25 @@ def cabeca(titulo, descricao, caminho, prefixo, jsonld=None, classe_body="", noi
     if jsonld:
         ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + "</script>\n"
     body = f' class="{classe_body}"' if classe_body else ""
+    # Meta Pixel: só renderiza se C["meta_pixel"] estiver preenchido. Consentimento
+    # revogado por padrão (LGPD); concedido pelo site.js ao aceitar o banner.
+    mp = C.get("meta_pixel")
+    pixel = ""
+    if mp:
+        pixel = f"""<!-- Meta Pixel (consentimento revogado por padrao; concedido ao aceitar o banner) -->
+<script>
+!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent','revoke');fbq('init','{mp}');
+try{{if(localStorage.getItem('guadalupe_consent')==='granted'){{fbq('consent','grant');}}}}catch(e){{}}
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={mp}&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+"""
     return f"""<!doctype html>
 <html lang="pt-BR" data-marca="{E(C["nome"])}">
 <head>
@@ -106,7 +126,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 }})(window,document,'script','dataLayer','{C["gtm"]}');</script>
 <!-- End Google Tag Manager -->
-<meta charset="utf-8">
+{pixel}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(descricao)}">

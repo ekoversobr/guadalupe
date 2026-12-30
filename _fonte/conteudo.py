@@ -28,6 +28,7 @@ CLINICA = {
     "horarios": [{"dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "08:00", "fecha": "19:00"}],
     "url_base": "https://www.clinicaguadalupejpa.com.br/",
     "gtm": "GTM-TLVG8JJH",                # Ex.: "GTM-XXXXXXX" (contêiner da Guadalupe)
+    "meta_pixel": None,  # ID numérico do Meta Pixel da Guadalupe (ex.: "123456789012345"). None = nada é renderizado. Preencher quando a Ingrid der acesso ao Gerenciador (item 6).
     "logo": "logo-guadalupe.png",  # logo completo (LPs e compartilhamento)
     "icone": "icone-guadalupe.png",  # só os quadrados (topo e ícone da aba)
     "privacidade_data": "19 de junho de 2026",    # data da política, ex.: "10 de dezembro de 2026"
