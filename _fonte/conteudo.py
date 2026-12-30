@@ -68,6 +68,9 @@ FOTOS = [
     ("fotos/atendimento-mesa.webp", "Profissional acompanhando uma criança em atividade na mesa", "Atividade na mesa"),
     ("fotos/sala-integracao-sensorial.webp", "Sala com balanço, rede e escada suspensos", "Sala com balanços e escada"),
     ("fotos/consultorio.webp", "Consultório com mesa, cadeiras e estante", "Consultório"),
+    ("fotos/recepcao-balcao.webp", "Recepção da Clínica Guadalupe, com balcão de atendimento e poltronas de espera", "Recepção e espera"),
+    ("fotos/sala-colorida.webp", "Sala de atendimento infantil com armários coloridos, mesa e jogos", "Sala colorida"),
+    ("fotos/sala-ludica.webp", "Sala lúdica com parede de escalada e mesa infantil", "Sala lúdica"),
 ]
 
 # Depoimentos em vídeo (YouTube Shorts do canal da clínica). Famílias com
